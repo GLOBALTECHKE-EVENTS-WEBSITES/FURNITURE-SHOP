@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PRIME FURNITURE SHOP</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:linear-gradient(135deg,#a855f7,#22c55e,#ec4899,#3b82f6,#fff);background-attachment:fixed}
@@ -1435,5 +1435,78 @@ aTab=function(t){
   }
   splitOrderLines();
   setInterval(splitOrderLines,400);
+})();
+</script><style>
+@media(max-width:768px){
+  html,body{overflow-x:hidden!important;max-width:100%!important}
+  *{box-sizing:border-box!important}
+  header{padding:16px 14px!important;min-height:0!important;height:auto!important}
+  header h1{font-size:24px!important;line-height:1.2!important}
+  header p{font-size:15px!important}
+  header img{width:64px!important;height:64px!important}
+  nav,.nav,header nav{
+    display:flex!important;flex-wrap:wrap!important;
+    justify-content:center!important;align-items:center!important;
+    gap:8px!important;margin-top:14px!important;padding:0!important}
+  nav a,nav button,nav select,.nav a,.nav button{
+    width:auto!important;margin:0!important;
+    padding:10px 14px!important;font-size:15px!important}
+  .grid,#productGrid,.products{
+    grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  img{max-width:100%!important;height:auto}
+  input,select,textarea{font-size:16px!important;max-width:100%!important}
+  .adminBox,.card{max-width:100%!important;overflow-wrap:break-word}
+  table{display:block!important;overflow-x:auto!important}
+}
+@media(max-width:420px){
+  .grid,#productGrid,.products{grid-template-columns:1fr 1fr!important}
+  header h1{font-size:21px!important}
+}
+</style><script>
+(function(){
+  var btn=document.createElement('button');
+  btn.textContent='☰';
+  btn.style.cssText='position:fixed;top:14px;right:14px;z-index:9999;'+
+    'background:#004d26;color:#fff;border:none;border-radius:10px;'+
+    'font-size:26px;line-height:1;padding:10px 16px;cursor:pointer';
+  var panel=document.createElement('div');
+  panel.style.cssText='display:none;position:fixed;top:70px;right:14px;'+
+    'z-index:9999;background:#fff;border-radius:14px;padding:14px;'+
+    'box-shadow:0 8px 30px rgba(0,0,0,.25);flex-direction:column;gap:10px';
+  btn.onclick=function(){
+    panel.style.display=
+      panel.style.display==='flex'?'none':'flex';
+  };
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+  function collect(){
+    document.querySelectorAll('a,button').forEach(function(el){
+      var t=el.textContent.trim();
+      if((t==='Team Login'||t==='Admin Login')&&
+         !panel.contains(el)){
+        el.style.cssText+=';display:block!important;width:100%!important;'+
+          'margin:0!important;text-align:center';
+        panel.appendChild(el);
+      }
+    });
+  }
+  collect();
+  setInterval(collect,500);
+})();
+</script><script>
+(function(){
+  function fixKiswahili(){
+    document.querySelectorAll('a,button,select,span,div')
+      .forEach(function(el){
+        var t=el.textContent.trim();
+        if(t==='Kiswahili'||t==='Ki'||t==='🌐 Kiswahili'){
+          el.style.setProperty('margin-right','76px','important');
+          el.style.setProperty('position','relative','important');
+          el.style.setProperty('z-index','9998','important');
+        }
+      });
+  }
+  fixKiswahili();
+  setInterval(fixKiswahili,500);
 })();
 </script></body></html>
