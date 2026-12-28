@@ -1464,49 +1464,71 @@ aTab=function(t){
 }
 </style><script>
 (function(){
-  var btn=document.createElement('button');
-  btn.textContent='☰';
-  btn.style.cssText='position:fixed;top:14px;right:14px;z-index:9999;'+
-    'background:#004d26;color:#fff;border:none;border-radius:10px;'+
-    'font-size:26px;line-height:1;padding:10px 16px;cursor:pointer';
+  var header=document.querySelector('header');
+  var logo=header.querySelector('.logo');
+  var title=logo.querySelector('div');
+  function byOnclick(v){
+    return [...header.querySelectorAll('button')].find(function(b){
+      return (b.getAttribute('onclick')||'').indexOf(v)>-1});
+  }
+  var shop=byOnclick("show('shop')"),cartBtn=byOnclick("show('cart')");
+  var count=document.getElementById('cartCount');
+  var icon='width:46px!important;height:46px!important;flex:0 0 46px!important;'+
+    'min-height:0!important;padding:8px!important;margin:0!important;'+
+    'background:transparent!important;box-shadow:none!important;color:#fff!important;'+
+    'position:relative!important;display:flex!important;align-items:center;justify-content:center';
+  shop.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>';
+  shop.style.cssText=icon;
+  cartBtn.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 3h2l2.6 12.5a1.8 1.8 0 0 0 1.8 1.5h8.9a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6"/><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="17.5" cy="20.5" r="1.6"/></svg>';
+  cartBtn.style.cssText=icon;
+  count.style.cssText='position:absolute;top:0;right:0;background:#e11d48;color:#fff;'+
+    'border-radius:50%;min-width:20px;height:20px;font-size:12px;font-weight:800;'+
+    'display:flex;align-items:center;justify-content:center';
+  cartBtn.appendChild(count);
+  title.after(shop);shop.after(cartBtn);
+
+  var burger=document.createElement('button');
+  burger.id='finalBurger';burger.textContent='☰';
+  burger.style.cssText='position:fixed;top:12px;right:12px;z-index:10000;'+
+    'width:48px!important;height:48px!important;min-height:0!important;'+
+    'font-size:26px;background:transparent!important;box-shadow:none!important;'+
+    'color:#fff!important;border:0;cursor:pointer';
+  document.body.appendChild(burger);
   var panel=document.createElement('div');
-  panel.style.cssText='display:none;position:fixed;top:70px;right:14px;'+
-    'z-index:9999;background:#fff;border-radius:14px;padding:14px;'+
-    'box-shadow:0 8px 30px rgba(0,0,0,.25);flex-direction:column;gap:10px';
-  btn.onclick=function(){
-    panel.style.display=
-      panel.style.display==='flex'?'none':'flex';
-  };
-  document.body.appendChild(btn);
+  panel.style.cssText='display:none;position:fixed;top:64px;right:12px;z-index:9999;'+
+    'background:#fff;border-radius:14px;padding:12px;width:230px;'+
+    'box-shadow:0 10px 30px #0005;flex-direction:column;gap:8px';
   document.body.appendChild(panel);
-  function collect(){
-    document.querySelectorAll('a,button').forEach(function(el){
-      var t=el.textContent.trim();
-      if((t==='Team Login'||t==='Admin Login')&&
-         !panel.contains(el)){
-        el.style.cssText+=';display:block!important;width:100%!important;'+
-          'margin:0!important;text-align:center';
-        panel.appendChild(el);
-      }
-    });
-  }
-  collect();
-  setInterval(collect,500);
+  burger.onclick=function(){
+    panel.style.display=panel.style.display==='flex'?'none':'flex'};
+  [document.getElementById('branchSel'),
+   byOnclick("setLoginMode('admin')"),
+   byOnclick("setLoginMode('team')")].forEach(function(el){
+    if(el){el.style.cssText='display:block!important;width:100%!important;'+
+      'margin:0!important;color:#111!important';panel.appendChild(el)}
+  });
+  [...header.querySelectorAll('button')].forEach(function(b){
+    if(['Kiswahili','English'].indexOf(b.textContent.trim())>-1){
+      b.style.cssText='display:block!important;width:100%!important;'+
+        'margin:0!important;color:#111!important';panel.appendChild(b)}
+  });
+  var nav=header.querySelector('.navBtns');
+  if(nav)nav.style.display='none';
+
+  addCart=function(id){
+    var all=[...DB.products,...DB.serv];
+    var pr=all.find(function(x){return x.id==id})||DB.products[id];
+    if(!pr)return;
+    cart.push(pr);updateCart();
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(b&&/Add to Cart|Weka Kikafuni/.test(b.textContent))
+      setTimeout(function(){b.textContent='Added ✓'},50);
+  });
 })();
-</script><script>
-(function(){
-  function fixKiswahili(){
-    document.querySelectorAll('a,button,select,span,div')
-      .forEach(function(el){
-        var t=el.textContent.trim();
-        if(t==='Kiswahili'||t==='Ki'||t==='🌐 Kiswahili'){
-          el.style.setProperty('margin-right','76px','important');
-          el.style.setProperty('position','relative','important');
-          el.style.setProperty('z-index','9998','important');
-        }
-      });
-  }
-  fixKiswahili();
-  setInterval(fixKiswahili,500);
-})();
-</script></body></html>
+</script><style>
+.grid{align-items:stretch!important}
+.prod{display:flex!important;flex-direction:column!important;height:100%!important}
+.prod .btn2{margin-top:auto!important}
+</style></body></html>
