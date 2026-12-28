@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRIME FURNITURE SHOP</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:linear-gradient(135deg,#a855f7,#22c55e,#ec4899,#3b82f6,#fff);background-attachment:fixed}
+header{background:linear-gradient(90deg,#7c3aed,#059669,#db2777,#2563eb);color:#fff;padding:12px;position:sticky;top:0;z-index:9;box-shadow:0 8px 20px #0003;border-radius:0 0 20px 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;flex:1 1 220px;min-width:0}.logo img{width:52px;height:52px;flex-shrink:0;border-radius:14px;background:#fff;object-fit:cover;box-shadow:0 4px 10px #0004}
+h1{margin:0;font-size:22px;text-shadow:0 3px 0 #0003;line-height:1.1}small{opacity:.9}
+/* HEADER BUTTONS - RESPONSIVE */
+.navBtns{display:flex;flex-wrap:wrap;gap:8px;flex:2 1 320px;align-items:stretch;justify-content:flex-end}
+.navBtns select,.navBtns button{flex:1 1 140px;max-width:200px;height:54px;min-height:54px;font-size:15px;font-weight:800;padding:8px 10px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:14px;white-space:normal;line-height:1.2;cursor:pointer}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;padding:14px 16px;border-radius:16px;font-weight:800;cursor:pointer;background:linear-gradient(145deg,#fff,#e9d5ff);box-shadow:0 6px 0 #6d28d9,0 10px 15px #0003;color:#4c1d95;min-height:52px;font-size:16px;width:100%}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6d28d9}
+.btn2{background:linear-gradient(145deg,#22c55e,#a7f3d0);box-shadow:0 6px 0 #14532d,0 10px 15px #0003;color:#052e16}.btn3{background:linear-gradient(145deg,#ec4899,#fbcfe8);box-shadow:0 6px 0 #9d174d,0 10px 15px #0003;color:#500724}.btn4{background:linear-gradient(145deg,#60a5fa,#dbeafe);box-shadow:0 6px 0 #1e40af,0 10px 15px #0003;color:#172554}
+.card{background:#fffc;backdrop-filter:blur(6px);border-radius:22px;padding:14px;margin:12px;box-shadow:0 10px 25px #0002, inset 0 1px 0 #fff;border:1px solid #fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.prod{background:#fff;border-radius:20px;padding:12px;box-shadow:0 8px 0 #ddd,0 12px 20px #0002;text-align:center;display:flex;flex-direction:column}.prod img{width:100%;height:160px;object-fit:cover;border-radius:14px;background:#eee}.prod h3{margin:8px 0 4px;min-height:42px}.price{font-size:20px;font-weight:900;color:#16a34a}.old{text-decoration:line-through;color:#999}.badge{background:#f472b6;color:#fff;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
+input,select,textarea{width:100%;padding:12px;border-radius:14px;border:2px solid #e9d5ff;margin:6px 0;background:#fff;font-size:16px}label{font-weight:700;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button{width:100%;min-height:52px;font-size:15px}.hidden{display:none!important}
+.wa{position:fixed;right:16px;bottom:96px;width:68px;height:68px;border-radius:50%;background:#25D366 !important;display:flex !important;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 20px #0004,0 0 0 4px #fff;z-index:999 !important;cursor:pointer;border:3px solid #fff;color:#fff}
+.cartbar{position:fixed;left:12px;right:12px;bottom:12px;background:#111827;color:#fff;padding:14px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:90;box-shadow:0 10px 25px #0005;font-size:16px}
+.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1 1 140px}
+.pill{background:#fff;color:#111;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:800;box-shadow:0 4px 10px #0003;display:inline-block}
+.deliveryBox{background:#fff;color:#111;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.6;box-shadow:0 4px 12px #0003}
+.deliveryBox b{color:#7c3aed}
+.starBtn{font-size:28px;cursor:pointer;background:none;border:0;padding:4px;color:#fbbf24}
+.starBtn.off{color:#ddd}
+.adminBox{background:#fff;border:1px solid #e9d5ff;border-radius:14px;padding:12px;margin:8px 0}
+@media print{header,.wa,.cartbar,.no-print{display:none!important}}
+/* TABLET */
+@media(max-width:900px){
+.top{flex-direction:column}.logo{width:100%}
+.navBtns{width:100%;justify-content:stretch}
+.navBtns select,.navBtns button{flex:1 1 30%;max-width:none}
+.tabs{grid-template-columns:repeat(2,1fr)}
+}
+/* MOBILE - BUTTONS FULLY RESPONSIVE */
+@media(max-width:600px){
+header{padding:10px}
+h1{font-size:19px}
+.navBtns{gap:6px}
+.navBtns select,.navBtns button{flex:1 1 48%;max-width:none;height:50px;min-height:50px;font-size:14px;padding:6px}
+.grid{grid-template-columns:1fr 1fr;gap:10px}
+.prod{padding:10px}.prod img{height:130px}.prod h3{font-size:14px;min-height:36px}.price{font-size:17px}
+.card{margin:10px 8px;padding:12px}
+.tabs{grid-template-columns:1fr 1fr;gap:6px}.tabs button{font-size:14px;padding:10px 6px;min-height:50px}
+.flex>*{flex:1 1 45%}
+.cartbar{font-size:14px;padding:12px;flex-wrap:wrap}
+.wa{width:60px;height:60px;bottom:92px;right:12px;font-size:30px}
+.btn{min-height:50px;font-size:15px}
+}
+@media(max-width:380px){
+.grid{grid-template-columns:1fr}
+.navBtns select,.navBtns button{flex:1 1 100%}
+.tabs{grid-template-columns:1fr}
+.flex>*{flex:1 1 100%}
+.prod img{height:180px}
+}
+/* === FIX BUTTONS - SMALL + MARGIN, NO OVERLAP - PASTE HAPA MWISHO === */
+.navBtns{display:flex!important;flex-wrap:wrap!important;gap:8px!important;row-gap:10px!important;align-items:center!important;justify-content:flex-end!important;margin:6px 0!important}
+.navBtns select,.navBtns button{flex:0 0 auto!important;width:auto!important;min-width:90px!important;height:36px!important;min-height:36px!important;font-size:13px!important;font-weight:700!important;padding:6px 12px!important;margin:2px!important;border-radius:10px!important;white-space:nowrap!important;box-sizing:border-box!important}
+.btn{padding:8px 14px!important;border-radius:12px!important;font-weight:700!important;min-height:38px!important;font-size:14px!important;width:auto!important;margin:4px 2px!important;box-shadow:0 3px 0 #6d28d9,0 6px 10px #0003!important;box-sizing:border-box!important}
+.tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;row-gap:10px!important;margin:6px 0!important}
+.tabs button{flex:0 0 auto!important;width:auto!important;min-width:110px!important;height:36px!important;min-height:36px!important;font-size:13px!important;font-weight:700!important;padding:6px 12px!important;margin:2px!important;border-radius:10px!important;box-shadow:0 3px 0 #6d28d9!important;box-sizing:border-box!important}
+.tabs .btn2{box-shadow:0 3px 0 #14532d!important}
+.tabs .btn3{box-shadow:0 3px 0 #9d174d!important}
+.tabs .btn4{box-shadow:0 3px 0 #1e40af!important}
+.prod .btn{width:100%!important;margin:6px 0 0 0!important}
+@media(max-width:600px){
+  .navBtns select,.navBtns button{flex:1 1 47%!important;min-width:0!important;height:38px!important;margin:2px!important}
+  .tabs button{flex:1 1 30%!important;min-width:90px!important;font-size:12px!important;height:36px!important;margin:2px!important}
+}
+@media(max-width:380px){
+  .navBtns select,.navBtns button{flex:1 1 100%!important;margin:3px 0!important}
+  .tabs button{flex:1 1 48%!important;margin:3px 2px!important}
+}
+</style></head>
+<body>
+<header><div class="top"><div class="logo"><img id="logoImg" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200" onerror="this.src='https://picsum.photos/200/200?random=1'"><div><h1 id="shopName">PRIME FURNITURE SHOP</h1><small>Free Delivery - Repairs - Pay Slowly</small></div></div>
+<div class="navBtns"><select id="branchSel" onchange="setBranch()"><option>Meru Town</option><option>Nkubu</option><option>Maua</option><option>Gakoromone</option></select><button class="btn" onclick="show('shop')">Shop</button><button class="btn btn2" onclick="show('cart')">Cart <span id="cartCount">0</span></button><button class="btn" style="background:#fff;color:#4c1d95" onclick="setLoginMode('admin')">Admin Login</button><button class="btn btn3" onclick="setLoginMode('team')">Team Login</button></div></div>
+<div class="pills"><span class="pill">STK Push: <span id="stkState">OFF</span></span><span class="pill">eTIMs: <span id="etimsState">OFF</span></span><span class="pill" id="branchLabel">Branch: Meru Town</span><span class="pill">Pay Slowly: ON</span></div>
+<div class="deliveryBox"><b>Delivery Points - <span id="delBranchName">Meru Town</span>:</b> <span id="delPoints">Meru Town - Makutano - Gakoromone - Gitimbine - Kaaga - Milimani - Free Delivery</span><br><small>Free Delivery Within Town - Free Assembly - Pay Slowly Available</small></div>
+</header>
+
+<div id="shopPage">
+<div class="card"><h2>Furniture - All Types</h2><div class="grid" id="furGrid"></div></div>
+<div class="card"><h2>Services - Free Delivery and Repairs</h2><div class="grid" id="servGrid"></div></div>
+<div class="card"><h2>Customer Reviews</h2><div id="reviewsList"></div><input id="revName" placeholder="Your Name"><label>Rate Us:</label><div id="starPicker"><button type="button" class="starBtn" onclick="setStars(1)">★</button><button type="button" class="starBtn" onclick="setStars(2)">★</button><button type="button" class="starBtn" onclick="setStars(3)">★</button><button type="button" class="starBtn" onclick="setStars(4)">★</button><button type="button" class="starBtn" onclick="setStars(5)">★</button> <span id="starLabel">Tap stars - 5 = Best</span></div><textarea id="revText" placeholder="Your Review"></textarea><button class="btn btn2" onclick="addReview()">Post Review</button></div>
+<div class="card"><h2>Track / Debt Check - Pay Slowly</h2><input id="trackPhone" placeholder="Enter Name to check Balance"><button class="btn btn4" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
+</div>
+
+<div id="cartPage" class="hidden"><div class="card"><h2>Cart / Add to Cart</h2><div id="cartList"></div><h3>Total: Ksh <span id="cartTotal">0</span></h3><label>Payment Method</label><select id="payMethod"><option>M-Pesa (STK Push)</option><option>M-Pesa Till</option><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Pay Slowly / Hire Purchase</option><option>Debt</option></select><label>Pay Slowly Plan</label><select id="hpPlan"><option>Pay Full Now</option><option>Deposit + 3 Months</option><option>Deposit + 6 Months</option><option>Deposit + 12 Months</option></select><input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone e.g 0792485344"><input id="custLoc" placeholder="Location / Delivery Address"><button class="btn btn2" onclick="checkout()">Order via WhatsApp + STK Push</button><button class="btn" onclick="printReceipt()">Print Coloured PDF Receipt / Bluetooth Print</button><div id="receiptArea"></div></div></div>
+
+<div id="loginPage" class="hidden"><div class="card"><h2 id="loginTitle">Admin Login</h2><p id="loginHint">Admin: admin / 1234</p><input id="lgUser" placeholder="Username"><div style="position:relative"><input id="lgPass" type="password" placeholder="Password"><button class="btn" style="position:absolute;right:4px;top:8px;padding:6px 10px;min-height:36px;width:auto" onclick="togglePass('lgPass',this)">Show</button></div><label><input type="checkbox" id="rememberMe" style="width:auto"> Remember Me</label><br><button class="btn btn2" onclick="doLogin()">Login</button> <button class="btn btn3" onclick="forgotPass()">Forgot Password?</button><p id="loginMsg"></p><div class="adminBox"><b>Demo Accounts:</b><br>Admin: <b>admin / 1234</b> - Full Access<br>Team: <b>team / 1234</b> - Orders + Products View Only<br>Team: <b>sales / 1234</b> - Orders + Products View Only</div></div></div>
+
+<div id="adminPage" class="hidden">
+<div class="card tabs"><button class="btn" id="tabDash" onclick="aTab('dash')">Dashboard</button><button class="btn btn2" id="tabProducts" onclick="aTab('products')">Products / Services</button><button class="btn btn3" id="tabOrders" onclick="aTab('orders')">Orders</button><button class="btn btn4" id="tabDebts" onclick="aTab('debts')">Debts and Creditors</button><button class="btn" id="tabTeam" onclick="aTab('team')">Team / Branches</button><button class="btn btn2" id="tabReports" onclick="aTab('reports')">Reports</button><button class="btn btn3" id="tabAudit" onclick="aTab('audit')">Audit Logs</button><button class="btn btn4" id="tabSettings" onclick="aTab('settings')">Settings</button><button class="btn" onclick="logout()">Logout</button></div>
+
+<div id="aDash" class="card"><h2>Dashboard</h2><p id="roleLabel" style="font-weight:800"></p>
+<div class="flex"><div class="card">Today Sales<br><b id="dToday">Ksh 0</b></div><div class="card">Total Orders<br><b id="dOrders">0</b></div><div class="card">Debts / Pay Slowly<br><b id="dDebts">Ksh 0</b></div><div class="card">Expenses<br><b id="dExp">Ksh 0</b></div><div class="card">Profit<br><b id="dProfit">Ksh 0</b></div></div>
+<div class="adminBox"><b>Quick Actions:</b><br><button class="btn btn2" onclick="aTab('products')">+ Add Product</button> <button class="btn btn3" onclick="aTab('orders')">View Orders</button> <button class="btn btn4" onclick="aTab('debts')">View Debts</button></div>
+<h3>Follow-up Message (Admin can edit)</h3><textarea id="followMsg">Thank you so much for buying from Prime Furniture! We really appreciate you. Your delivery is coming soon. Welcome again!</textarea><button class="btn btn2" onclick="saveFollow()">Save Follow-up</button><button class="btn" onclick="sendFollow()">Send Follow-up via WhatsApp to Last Customer</button></div>
+
+<div id="aProducts" class="card hidden"><h2>Products / Services</h2><p id="prodHint"></p>
+<div id="priceEditBox"><input id="pName" placeholder="Name e.g 5-Seater Sofa"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"><input id="pImg" placeholder="Photo URL (or leave blank)"><select id="pCat"><option>Furniture</option><option>Service</option></select><input id="pDisc" type="number" placeholder="Discount % e.g 10"><button class="btn btn2" onclick="addProduct()">Add Product</button></div>
+<p id="priceBlockedMsg" class="hidden" style="background:#fee2e2;padding:12px;border-radius:12px;font-weight:800">Team cannot edit Buying / Selling Price. Ask Admin for permission.</p>
+<div class="adminBox"><h3>All Products List</h3><div id="prodManage"></div></div></div>
+
+<div id="aOrders" class="card hidden"><h2>Orders</h2><div class="adminBox" id="ordersList">No orders yet - Orders will appear here after a customer orders</div><button class="btn btn2" onclick="sendFollow()">Send Follow-up to Last Customer</button></div>
+
+<div id="aDebts" class="card hidden"><h2>Debts and Creditors - Pay Slowly</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Balance Amount"><select id="debtType"><option>Debtor - Owes Me (Pay Slowly)</option><option>Creditor - I Owe (Supplier)</option></select><button class="btn btn2" onclick="addDebt()">Add Debt</button><div class="adminBox" id="debtList">No debts yet</div><h3>Reply to Creditor / Debtor</h3><textarea id="debtReply" placeholder="Message..."></textarea><button class="btn" onclick="alert('Message ready via WhatsApp: '+document.getElementById('debtReply').value)">Send via WhatsApp</button></div>
+
+<div id="aTeam" class="card hidden"><h2>Team and Branches</h2><div class="adminBox"><b>Team Members:</b><div id="teamList"></div></div>
+<div id="teamAddBox"><input id="teamName" placeholder="Team Name"><input id="teamUser" placeholder="Username"><input id="teamPass" placeholder="Password"><button class="btn btn2" onclick="addTeam()">Add Team</button></div><p id="teamBlockedMsg" class="hidden" style="background:#fee2e2;padding:12px;border-radius:12px;font-weight:800">Only Admin can Add Team</p>
+<hr><h3>Branches</h3><div class="adminBox" id="branchList"></div><input id="branchName" placeholder="New Branch e.g Nkubu"><button class="btn" onclick="addBranch()">Add Branch</button>
+<h3>Delivery Points</h3><div class="adminBox">Meru Town: Meru Town - Makutano - Gakoromone - Gitimbine - Kaaga - Milimani<br>Nkubu: Nkubu Town - Kithirune - Mitunguu<br>Maua: Maua Town - Kangeta - Kiegoi<br>Gakoromone: Gakoromone Market - Meru Town</div></div>
+
+<div id="aReports" class="card hidden"><h2>Reports - Daily / Weekly / Monthly</h2><div class="flex"><button class="btn" onclick="report('daily')">Daily</button><button class="btn btn2" onclick="report('weekly')">Weekly</button><button class="btn btn3" onclick="report('monthly')">Monthly</button></div><div class="adminBox" id="reportOut">Choose Daily / Weekly / Monthly to view report</div><h3>Expenses</h3><input id="expName" placeholder="Expense e.g Timber / Foam"><input id="expAmt" type="number" placeholder="Amount"><button class="btn" onclick="addExpense()">Add Expense</button><div class="adminBox" id="expList">No expenses yet</div></div>
+
+<div id="aAudit" class="card hidden"><h2>Audit Logs</h2><div class="adminBox" id="auditList">No logs yet</div></div>
+
+<div id="aSettings" class="card hidden"><h2>Settings</h2><p id="settingsHint"></p>
+<div id="logoBox"><label>Upload Logo (URL)</label><input id="logoUrl" placeholder="Paste Logo URL"><button class="btn" onclick="setLogo()">Upload Logo</button><br><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200" width="80" style="border-radius:12px;margin-top:8px" onerror="this.src='https://picsum.photos/80/80'"></div><p id="logoBlockedMsg" class="hidden" style="background:#fee2e2;padding:12px;border-radius:12px;font-weight:800">Team cannot edit Logo unless Admin permits.</p>
+<div id="photoBox"><h3>Edit / Add / Remove Photos</h3><input type="file" id="photoUpload" accept="image/*"><select id="photoProduct"></select><button class="btn btn2" onclick="uploadPhoto()">Upload Photo</button><div id="photoList"></div></div><p id="photoBlockedMsg" class="hidden" style="background:#fee2e2;padding:12px;border-radius:12px;font-weight:800">Team cannot edit Photos unless Admin permits.</p>
+<h3>Edit Services</h3><input id="srvName" placeholder="Service Name"><input id="srvPrice" type="number" placeholder="Price"><button class="btn btn2" onclick="addService()">Add Service</button><div id="serviceList"></div>
+<h3>Team Permissions (Admin Only)</h3>
+<label><input type="checkbox" id="pPhotos" style="width:auto"> Team can Edit Photos</label><br>
+<label><input type="checkbox" id="pPrices" style="width:auto"> Team can Edit Buying and Selling Price</label><br>
+<label><input type="checkbox" id="pLogo" style="width:auto"> Team can Add / Edit Logo</label><br>
+<label><input type="checkbox" id="pSales" style="width:auto"> Team can View Sales</label><br>
+<label><input type="checkbox" id="pReviews" style="width:auto"> Team can Reply to Reviews</label><br>
+<button class="btn" onclick="savePerms()">Save Permissions</button>
+<label>Shop WhatsApp Number</label><input id="waNum" value="254792485344">
+<label><input type="checkbox" id="stkToggle" style="width:auto" onchange="toggleSTK()"> Enable STK Push</label><br>
+<label><input type="checkbox" id="etimsToggle" style="width:auto" onchange="toggleETIMS()"> Enable eTIMs</label><br>
+<label>Shop Name</label><input id="shopNameInput" value="PRIME FURNITURE SHOP"><button class="btn btn2" onclick="saveShop()">Save Settings</button>
+<br><a id="waGreenBtn" href="https://wa.me/254792485344" target="_blank" style="background:#25D366;color:#fff;padding:14px 22px;border-radius:50px;font-weight:800;text-decoration:none;display:inline-block;margin-top:10px">WhatsApp Us</a>
+<br><br><button class="btn btn3" onclick="resetData()">Reset / Restore Photos and Products</button>
+</div>
+</div>
+
+<div class="wa" onclick="openWA()">💬</div>
+<div class="cartbar no-print" onclick="show('cart')">🛒 <span id="cartBarText">Cart: 0 items - Ksh 0</span> <b>View</b></div>
+
+<script>
+let DEFAULT_DB={products:[
+{id:1,cat:'Furniture',name:'5-Seater Sofa - Fabric',buy:28000,sell:45000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',disc:10},
+{id:2,cat:'Furniture',name:'7-Seater Sofa - Leather',buy:45000,sell:68000,img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400',disc:0},
+{id:3,cat:'Furniture',name:'Double Bed 5x6 + Mattress',buy:22000,sell:35000,img:'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400',disc:5},
+{id:4,cat:'Furniture',name:'Single Bed 3.5x6',buy:12000,sell:19000,img:'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400',disc:0},
+{id:5,cat:'Furniture',name:'Dining Table 6 Chairs',buy:18000,sell:28000,img:'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400',disc:0},
+{id:6,cat:'Furniture',name:'Dining Table 4 Chairs',buy:13000,sell:20000,img:'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400',disc:0},
+{id:7,cat:'Furniture',name:'Wardrobe 3 Doors',buy:16000,sell:25000,img:'https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=400',disc:0},
+{id:8,cat:'Furniture',name:'Wardrobe 2 Doors',buy:11000,sell:17000,img:'https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=400',disc:10},
+{id:9,cat:'Furniture',name:'Coffee Table',buy:6000,sell:9500,img:'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=400',disc:0},
+{id:10,cat:'Furniture',name:'TV Stand',buy:7000,sell:11000,img:'https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=400',disc:0},
+{id:11,cat:'Furniture',name:'Office Desk + Chair',buy:9000,sell:14500,img:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400',disc:0},
+{id:12,cat:'Furniture',name:'Plastic Chairs Set',buy:4000,sell:6500,img:'https://images.unsplash.com/photo-1503602642458-232111445657?w=400',disc:0},
+{id:13,cat:'Furniture',name:'Wooden Chair',buy:2500,sell:4200,img:'https://images.unsplash.com/photo-1503602642458-232111445657?w=400',disc:0},
+{id:14,cat:'Furniture',name:'Bookshelf',buy:8000,sell:12500,img:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400',disc:0},
+{id:15,cat:'Furniture',name:'Dresser / Dressing Table',buy:9000,sell:14000,img:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400',disc:0},
+{id:16,cat:'Furniture',name:'Bunk Bed',buy:18000,sell:28000,img:'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400',disc:0},
+],serv:[
+{id:201,cat:'Service',name:'FREE Delivery (Within Town)',buy:0,sell:0,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',disc:0},
+{id:202,cat:'Service',name:'FREE Assembly / Fitting',buy:0,sell:0,img:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400',disc:0},
+{id:203,cat:'Service',name:'Furniture Repair - Sofa',buy:800,sell:2000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',disc:0},
+{id:204,cat:'Service',name:'Furniture Repair - Bed / Chair',buy:500,sell:1500,img:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400',disc:0},
+{id:205,cat:'Service',name:'Custom Made Order',buy:0,sell:0,img:'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=400',disc:0},
+],orders:[],debts:[{name:'Test Customer',amt:5000,type:'Debtor - Owes Me (Pay Slowly)'}],expenses:[{name:'Timber',amt:5000}],team:[{name:'Team Demo',user:'team',pass:'1234'},{name:'Sales Team',user:'sales',pass:'1234'}],branches:['Meru Town','Nkubu','Maua','Gakoromone'],audit:['System - Photos and Admin restored'],reviews:[{name:'Wanjiru',text:'Sofa arrived and was fitted for free! Thank you Prime!',stars:5},{name:'Kamau',text:'Very fast delivery in Meru Town.',stars:5}],stk:false,etims:false,wa:'254792485344',follow:'Thank you so much for buying from Prime Furniture! We really appreciate you. Your delivery is coming soon. Welcome again!'};
+let _saved=null; try{_saved=JSON.parse(localStorage.getItem('furDB')||'null')}catch(e){_saved=null}
+let DB=(_saved && _saved.products && _saved.products.length>0 && _saved.serv && _saved.branches) ? _saved : JSON.parse(JSON.stringify(DEFAULT_DB));
+if(!DB.team || DB.team.length==0) DB.team=JSON.parse(JSON.stringify(DEFAULT_DB.team));
+if(!DB.reviews || DB.reviews.length==0) DB.reviews=JSON.parse(JSON.stringify(DEFAULT_DB.reviews));
+if(!DB.debts) DB.debts=[]; if(!DB.expenses) DB.expenses=[]; if(!DB.orders) DB.orders=[];
+function resetData(){if(!confirm('Restore all photos and products to default?'))return;localStorage.removeItem('furDB');localStorage.removeItem('teamPerms');location.reload()}
+let cart=[],currentUser=null,currentRole=null,loginMode='admin',selectedStars=5,branch='Meru Town';
+let DELIVERY={'Meru Town':'Meru Town - Makutano - Gakoromone - Gitimbine - Kaaga - Milimani - Free Delivery','Nkubu':'Nkubu Town - Kithirune - Mitunguu - Free Delivery','Maua':'Maua Town - Kangeta - Kiegoi - Free Delivery','Gakoromone':'Gakoromone Market - Meru Town - Free Delivery'};
+function save(){localStorage.setItem('furDB',JSON.stringify(DB))}
+function getPerms(){try{return JSON.parse(localStorage.getItem('teamPerms')||'{"photos":false,"prices":false,"logo":false,"sales":true,"reviews":false}')}catch(e){return {photos:false,prices:false,logo:false,sales:true,reviews:false}}}
+function isAdmin(){return currentRole==='admin'}
+function can(what){if(isAdmin())return true;return !!getPerms()[what]}
+function log(a){DB.audit.unshift(new Date().toLocaleString()+' - '+a);save();renderAudit()}
+function show(p){['shopPage','cartPage','loginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');window.scrollTo(0,0)}
+function setLoginMode(m){loginMode=m;document.getElementById('loginTitle').innerText=m=='admin'?'Admin Login':'Team Login';document.getElementById('loginHint').innerText=m=='admin'?'Admin: admin / 1234':'Team: team / 1234 or sales / 1234';show('login')}
+function renderProducts(){let g=document.getElementById('furGrid'),s=document.getElementById('servGrid');if(!g||!s)return;g.innerHTML='';s.innerHTML='';[...DB.products,...DB.serv].forEach(pr=>{let final=pr.sell*(1-(pr.disc||0)/100);let h=`<div class="prod"><img src="${pr.img}" onerror="this.onerror=null;this.src='https://picsum.photos/400/300?random=${pr.id}'"><h3>${pr.name}</h3>${pr.disc?`<span class="badge">-${pr.disc}% DISCOUNT</span>`:''}<div>${pr.disc?`<span class="old">Ksh ${pr.sell}</span> `:''}<span class="price">Ksh ${Math.round(final)}</span></div><p style="font-size:12px">Pay Slowly Available</p><button class="btn btn2" style="margin-top:auto;width:100%" onclick="addCart(${pr.id})">Add to Cart</button></div>`;if(pr.cat=='Furniture')g.innerHTML+=h;else s.innerHTML+=h});document.getElementById('stkState').innerText=DB.stk?'ON':'OFF';document.getElementById('etimsState').innerText=DB.etims?'ON':'OFF'}
+function addCart(id){let pr=[...DB.products,...DB.serv].find(x=>x.id==id);cart.push(pr);updateCart();alert(pr.name+' added to cart')}
+function updateCart(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=Math.round(t);document.getElementById('cartBarText').innerText=`Cart: ${cart.length} items - Ksh ${Math.round(t)}`;document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-(c.disc||0)/100))} <button onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
+function checkout(){let name=document.getElementById('custName').value||'Customer',phone=document.getElementById('custPhone').value||'',loc=document.getElementById('custLoc').value||'',pay=document.getElementById('payMethod').value,plan=document.getElementById('hpPlan').value;if(!cart.length)return alert('Cart empty');let total=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);let items=cart.map(c=>c.name).join(', ');DB.orders.push({date:new Date().toLocaleString(),name,phone,loc,pay,plan,items,total,branch});if(pay.includes('Debt')||pay.includes('Pay Slowly'))DB.debts.push({name,amt:total,type:'Debtor - Owes Me (Pay Slowly)'});save();log('New Order '+name+' Ksh '+Math.round(total));let msg=`NEW ORDER - PRIME FURNITURE%0ABranch: ${branch}%0AName: ${name}%0APhone: ${phone}%0ALocation: ${loc}%0AItems: ${items}%0ATotal: Ksh ${Math.round(total)}%0APayment: ${pay}%0APlan: ${plan}`;window.open(`https://wa.me/${DB.wa}?text=${msg}`);alert('Order sent via WhatsApp!');cart=[];updateCart();renderAll()}
+function printReceipt(){let total=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);let html=`<div style="border:3px solid #a855f7;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fdf4ff,#dcfce7,#fce7f3,#dbeafe)"><h2>PRIME FURNITURE SHOP - RECEIPT</h2><p>Branch: ${branch} | Date: ${new Date().toLocaleString()}</p><p>Items: ${cart.map(c=>c.name).join(', ')}</p><h3>Total: Ksh ${Math.round(total)}</h3><p>Payment: ${document.getElementById('payMethod').value} | Plan: ${document.getElementById('hpPlan').value}</p><p>Free Delivery + Free Assembly! Thank you so much!</p></div>`;document.getElementById('receiptArea').innerHTML=html+'<button class="btn" onclick="window.print()">Print / Bluetooth Print</button><button class="btn btn2" onclick="openWA()">Send Receipt via WhatsApp</button>'}
+function starsHTML(n){let s='';for(let i=1;i<=5;i++){s+=i<=n?'★':'☆'}return `<span style="color:#f59e0b;font-size:18px">${s}</span>`}
+function setStars(n){selectedStars=n;document.getElementById('starLabel').innerText=n+'/5';document.querySelectorAll('#starPicker .starBtn').forEach((b,i)=>{b.classList.toggle('off',i>=n)})}
+function addReview(){let n=document.getElementById('revName').value||'Customer',t=document.getElementById('revText').value;if(!t)return alert('Please write a review first');DB.reviews.push({name:n,text:t,stars:selectedStars});save();renderReviews();document.getElementById('revText').value='';alert('Thank you! Your review has been posted')}
+function renderReviews(){document.getElementById('reviewsList').innerHTML=DB.reviews.map((r,i)=>`<p><b>${r.name}:</b> ${starsHTML(r.stars||5)}<br>${r.text} ${currentUser&&can('reviews')?`<button onclick="replyReview(${i})">Reply</button>`:''}</p>`).join('')||'No reviews yet'}
+function replyReview(i){let m=prompt('Reply to review:');if(m){alert('Reply sent via WhatsApp: '+m)}}
+function checkDebt(){let ph=document.getElementById('trackPhone').value;let d=DB.debts.filter(x=>x.name.toLowerCase().includes(ph.toLowerCase()));document.getElementById('debtOut').innerText=d.length?JSON.stringify(d):'No debt found'}
+function togglePass(id,btn){let e=document.getElementById(id);e.type=e.type=='password'?'text':'password';btn.innerText=e.type=='password'?'Show':'Hide'}
+function doLogin(){let u=document.getElementById('lgUser').value,p=document.getElementById('lgPass').value;if(loginMode=='admin'&&u=='admin'&&p=='1234'){currentUser=u;currentRole='admin'}else if(loginMode=='team'&&DB.team.find(t=>t.user==u&&t.pass==p)){currentUser=u;currentRole='team'}else{document.getElementById('loginMsg').innerText='Wrong username/password for '+loginMode;return}show('admin');renderAll();applyPerms();if(!isAdmin()){aTab('orders')}else{aTab('dash')}log('Login '+currentRole+': '+u);alert('Welcome '+currentRole+' '+u)}
+function forgotPass(){let u=prompt('Enter username');alert('Reset link sent via WhatsApp to Admin for user: '+u)}
+function logout(){currentUser=null;currentRole=null;show('shop')}
+function applyPerms(){
+document.getElementById('roleLabel').innerText=isAdmin()?'Logged in as: ADMIN (Full Access)':'Logged in as: TEAM ('+currentUser+') - Orders + Products View Only';
+document.getElementById('prodHint').innerText=isAdmin()?'Admin: You can edit everything - Photos, Buying, Selling, Logo':'Team: View Only. You cannot edit unless Admin allows you in Permissions.';
+document.getElementById('settingsHint').innerText=isAdmin()?'Admin Settings - Full Control':'Team Settings - Locked by Admin';
+let isT=!isAdmin();
+// TEAM CAN ONLY SEE Orders + Products/Services - HIDE ALL OTHERS
+['tabDash','tabDebts','tabTeam','tabReports','tabAudit','tabSettings'].forEach(id=>{let el=document.getElementById(id);if(el)el.classList.toggle('hidden',isT)});
+['aDash','aDebts','aTeam','aReports','aAudit','aSettings'].forEach(id=>{let el=document.getElementById(id);if(el&&isT)el.classList.add('hidden')});
+let photoOk=can('photos');let pb=document.getElementById('photoBox');if(pb)pb.classList.toggle('hidden',isT&&!photoOk);document.getElementById('photoBlockedMsg').classList.toggle('hidden',!(isT&&!photoOk));
+let priceOk=can('prices');document.getElementById('priceEditBox').classList.toggle('hidden',isT&&!priceOk);document.getElementById('priceBlockedMsg').classList.toggle('hidden',!(isT&&!priceOk));
+let logoOk=can('logo');document.getElementById('logoBox').classList.toggle('hidden',isT&&!logoOk);document.getElementById('logoBlockedMsg').classList.toggle('hidden',!(isT&&!logoOk));
+document.getElementById('teamAddBox').classList.toggle('hidden',isT);document.getElementById('teamBlockedMsg').classList.toggle('hidden',!isT);
+document.querySelectorAll('#aSettings input[type="checkbox"]').forEach(c=>{if(c.id.startsWith('p'))c.disabled=isT});
+let p=getPerms();document.getElementById('pPhotos').checked=!!p.photos;document.getElementById('pPrices').checked=!!p.prices;document.getElementById('pLogo').checked=!!p.logo;document.getElementById('pSales').checked=p.sales!==false;document.getElementById('pReviews').checked=!!p.reviews;
+}
+function aTab(t){
+// BLOCK TEAM FROM RESTRICTED TABS
+if(!isAdmin() && ['dash','debts','team','reports','audit','settings'].includes(t)){alert('Access Denied. Team can only view Orders and Products / Services.');return}
+['dash','products','orders','debts','team','reports','audit','settings'].forEach(x=>document.getElementById('a'+x.charAt(0).toUpperCase()+x.slice(1)).classList.add('hidden'));document.getElementById('a'+t.charAt(0).toUpperCase()+t.slice(1)).classList.remove('hidden');applyPerms()}
+function addProduct(){if(!can('prices'))return alert('Team cannot edit Prices. Ask Admin.');let pr={id:Date.now(),cat:document.getElementById('pCat').value,name:document.getElementById('pName').value||'New Product',buy:+document.getElementById('pBuy').value||0,sell:+document.getElementById('pSell').value||0,img:document.getElementById('pImg').value||'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',disc:+document.getElementById('pDisc').value||0};if(pr.cat=='Furniture')DB.products.push(pr);else DB.serv.push(pr);save();log('Added product '+pr.name);renderAll();alert('Product Added')}
+function addDebt(){if(!isAdmin())return alert('Access Denied. Team cannot view Debtors and Creditors.');if(!debtName.value)return alert('Enter name');DB.debts.push({name:document.getElementById('debtName').value,amt:+document.getElementById('debtAmt').value||0,type:document.getElementById('debtType').value});save();renderAll();alert('Debt Added')}
+function addTeam(){if(!isAdmin())return alert('Only Admin can add Team');DB.team.push({name:document.getElementById('teamName').value||'Team',user:document.getElementById('teamUser').value,pass:document.getElementById('teamPass').value});save();log('Added team');renderAll();alert('Team Added')}
+function addBranch(){if(!isAdmin())return alert('Only Admin can add Branch');let b=document.getElementById('branchName').value;if(b){DB.branches.push(b);if(!DELIVERY[b])DELIVERY[b]=b+' - Free Delivery';save();renderBranches();alert('Branch Added')}}
+function setBranch(){branch=document.getElementById('branchSel').value||'Meru Town';document.getElementById('branchLabel').innerText='Branch: '+branch;document.getElementById('delBranchName').innerText=branch;document.getElementById('delPoints').innerText=DELIVERY[branch]||branch+' - Free Delivery'}
+function renderBranches(){let sel=document.getElementById('branchSel');if(!sel)return;if(!DB.branches||DB.branches.length==0)DB.branches=['Meru Town','Nkubu','Maua','Gakoromone'];sel.innerHTML=DB.branches.map(b=>`<option>${b}</option>`).join('');document.getElementById('branchList').innerHTML=DB.branches.map(b=>`<p>${b} - ${DELIVERY[b]||''}</p>`).join('');setBranch()}
+function addExpense(){if(!isAdmin())return alert('Access Denied.');DB.expenses.push({name:document.getElementById('expName').value||'Expense',amt:+document.getElementById('expAmt').value||0});save();renderAll()}
+function report(per){if(!isAdmin())return alert('Access Denied. Team cannot view Reports.');let total=DB.orders.reduce((s,o)=>s+o.total,0);let exp=DB.expenses.reduce((s,e)=>s+e.amt,0);document.getElementById('reportOut').innerHTML=`<h3>${per.toUpperCase()} Report</h3><p>Sales: Ksh ${Math.round(total)}</p><p>Expenses: Ksh ${exp}</p><p>Profit: Ksh ${Math.round(total-exp)}</p><p>Orders: ${DB.orders.length}</p><p>Debts: Ksh ${DB.debts.reduce((s,d)=>s+d.amt,0)}</p>`}
+function renderAudit(){document.getElementById('auditList').innerHTML=DB.audit.map(a=>`<p>${a}</p>`).join('')||'No logs yet'}
+function renderAll(){renderProducts();renderReviews();renderBranches();document.getElementById('ordersList').innerHTML=DB.orders.map(o=>`<p>${o.date} - ${o.name} - ${o.items} - Ksh ${Math.round(o.total)} - ${o.pay} - ${o.plan} - ${o.branch}</p>`).join('')||'No orders yet - Orders will appear here';document.getElementById('debtList').innerHTML=DB.debts.map(d=>`<p>${d.name} - Ksh ${d.amt} - ${d.type}</p>`).join('')||'No debts yet';document.getElementById('teamList').innerHTML=DB.team.map((t,i)=>`<p>${t.name} (${t.user}) - Pass: ${t.pass} ${isAdmin()?`<button onclick="DB.team.splice(${i},1);save();renderAll()">Remove Team</button>`:''}</p>`).join('')||'No team yet';document.getElementById('expList').innerHTML=DB.expenses.map(e=>`<p>${e.name} - Ksh ${e.amt}</p>`).join('')||'No expenses yet';document.getElementById('prodManage').innerHTML=[...DB.products,...DB.serv].map(p=>`<div class="adminBox"><img src="${p.img}" width="60" style="border-radius:8px" onerror="this.src='https://picsum.photos/60/60?random=${p.id}'"> <b>${p.name}</b> - ${can('prices')?'Buy '+p.buy+' Sell '+p.sell:'Sell '+p.sell} Disc ${p.disc}% ${can('prices')?`<button onclick="editPrice(${p.id})">Edit Price</button> <button onclick="deleteProduct(${p.id})">Delete</button>`:'<span style="color:red">View Only - Locked</span>'}</div>`).join('');if(isAdmin()){let today=DB.orders.reduce((s,o)=>s+o.total,0);document.getElementById('dToday').innerText='Ksh '+Math.round(today);document.getElementById('dOrders').innerText=DB.orders.length;document.getElementById('dDebts').innerText='Ksh '+DB.debts.reduce((s,d)=>s+d.amt,0);document.getElementById('dExp').innerText='Ksh '+DB.expenses.reduce((s,e)=>s+e.amt,0);document.getElementById('dProfit').innerText='Ksh '+Math.round(today-DB.expenses.reduce((s,e)=>s+e.amt,0));}renderAudit()}
+function deleteProduct(id){if(!can('prices'))return alert('No permission. Team View Only.');if(!confirm('Delete this product?'))return;DB.products=DB.products.filter(x=>x.id!=id);DB.serv=DB.serv.filter(x=>x.id!=id);save();renderAll()}
+function editPrice(id){if(!can('prices'))return alert('Team cannot edit Prices. Ask Admin.');let pr=[...DB.products,...DB.serv].find(x=>x.id==id);let ns=prompt('New Selling Price for '+pr.name,pr.sell);if(ns){pr.sell=+ns;save();renderAll()}}
+function saveFollow(){if(!isAdmin())return alert('Only Admin can edit Follow-up');DB.follow=document.getElementById('followMsg').value;save();alert('Follow-up saved')}
+function sendFollow(){let last=DB.orders[DB.orders.length-1];if(last)window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent(DB.follow)}`);else alert('No customer yet')}
+function toggleSTK(){DB.stk=document.getElementById('stkToggle').checked;save();renderProducts()}
+function toggleETIMS(){DB.etims=document.getElementById('etimsToggle').checked;save();renderProducts()}
+function setLogo(){if(!can('logo'))return alert('Team cannot edit Logo unless Admin permits.');let u=document.getElementById('logoUrl').value;if(u)document.getElementById('logoImg').src=u;save();alert('Logo Updated')}
+function saveShop(){if(!isAdmin())return alert('Only Admin can change Settings');document.getElementById('shopName').innerText=document.getElementById('shopNameInput').value;DB.wa=document.getElementById('waNum').value;let gb=document.getElementById('waGreenBtn');if(gb)gb.href=`https://wa.me/${DB.wa}`;save();alert('Saved')}
+function openWA(){window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('Hello PRIME FURNITURE, I want to order furniture')}`)}
+function fillPhotoSelect(){let sel=document.getElementById('photoProduct');if(!sel)return;sel.innerHTML=[...DB.products,...DB.serv].map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
+function uploadPhoto(){if(!can('photos'))return alert('Team cannot edit Photos unless Admin permits.');let f=document.getElementById('photoUpload').files[0];if(!f)return alert('Choose a photo first');let r=new FileReader();r.onload=function(e){let p=[...DB.products,...DB.serv].find(x=>x.id==document.getElementById('photoProduct').value);p.img=e.target.result;save();renderAll();listPhotos();alert('Photo uploaded!')};r.readAsDataURL(f)}
+function listPhotos(){let d=document.getElementById('photoList');if(!d)return;d.innerHTML=[...DB.products,...DB.serv].map(p=>`<p><img src="${p.img}" width="50" style="border-radius:8px" onerror="this.src='https://picsum.photos/50/50?random=${p.id}'"> ${p.name} ${can('photos')?`<button onclick="removePhoto(${p.id})">Remove Photo</button>`:''}</p>`).join('')}
+function removePhoto(id){if(!can('photos'))return alert('No permission');let p=[...DB.products,...DB.serv].find(x=>x.id==id);p.img='https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400';save();renderAll();listPhotos()}
+function listServices(){let d=document.getElementById('serviceList');if(!d)return;d.innerHTML=DB.serv.map(p=>`<p>${p.name} - Ksh ${p.sell} ${can('prices')?`<button onclick="editService(${p.id})">Edit</button> <button onclick="removeService(${p.id})">Remove</button>`:'<span style="color:red">View Only</span>'}</p>`).join('')||'No service'}
+function addService(){if(!can('prices'))return alert('Team cannot edit Services Prices');if(!srvName.value)return alert('Enter name');DB.serv.push({id:Date.now(),cat:'Service',name:srvName.value,buy:0,sell:Number(srvPrice.value||0),img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',disc:0});save();renderAll();listServices();srvName.value='';srvPrice.value=''}
+function editService(id){if(!can('prices'))return alert('No permission');let p=DB.serv.find(x=>x.id==id);let np=prompt('New Service Name',p.name);let pr=prompt('New Price',p.sell);if(np)p.name=np;if(pr)p.sell=+pr;save();renderAll();listServices()}
+function removeService(id){if(!can('prices'))return alert('No permission');if(!confirm('Delete this service?'))return;DB.serv=DB.serv.filter(x=>x.id!=id);save();renderAll();listServices()}
+function savePerms(){if(!isAdmin())return alert('Only Admin can change Permissions');localStorage.setItem('teamPerms',JSON.stringify({photos:pPhotos.checked,prices:pPrices.checked,logo:pLogo.checked,sales:pSales.checked,reviews:pReviews.checked}));alert('Permissions saved!')}
+let _oldRenderAll=renderAll;renderAll=function(){_oldRenderAll();fillPhotoSelect();listPhotos();listServices()};
+renderAll();updateCart();setStars(5);save();
+</script><style>
+*{background-image:none!important;box-shadow:none!important;
+text-shadow:none!important;backdrop-filter:none!important}
+body{background:#fff!important;color:#006400!important}
+header{background:#008000!important;color:#fff!important;border-radius:0!important}
+.card,.prod,.adminBox,.deliveryBox,.pill{background:#fff!important;
+color:#006400!important;border:2px solid #008000!important}
+.btn,.btn2,.btn3,.btn4,button{background:#008000!important;color:#fff!important;
+border:2px solid #008000!important;box-shadow:none!important;
+transform:none!important;border-radius:8px!important}
+.btn:active,button:active{transform:none!important;box-shadow:none!important}
+input,select,textarea{background:#fff!important;color:#006400!important;
+border:2px solid #008000!important}
+.price,h1,h2,h3,b{color:#006400!important}
+header h1,header small{color:#fff!important}
+.badge,.cartbar{background:#008000!important;color:#fff!important}
+.starBtn{background:#fff!important;color:#008000!important;border:0!important}
+.starBtn.off{color:#fff!important;-webkit-text-stroke:1px #008000}
+.wa{background:#008000!important;color:#fff!important;border:3px solid #fff!important}
+footer{background:#008000;color:#fff;text-align:center;
+padding:24px 14px 100px;margin-top:18px}
+footer p{margin:5px 0;color:#fff}
+#adminSidebar{position:fixed;left:0;top:0;width:250px;max-width:82vw;
+height:100vh;background:#fff;border-right:3px solid #008000;
+z-index:1000;padding:16px;overflow:auto;
+transform:translateX(-105%);transition:transform .25s}
+#adminSidebar.open{transform:translateX(0)}
+#adminSidebar .tabs{display:block!important;margin:0!important}
+#adminSidebar .tabs button{display:block!important;width:100%!important;
+margin:7px 0!important;text-align:left!important}
+#adminMenuBtn{margin:12px}
+#sideOverlay{position:fixed;inset:0;background:#008000;
+opacity:.25;z-index:999;display:none}
+#sideOverlay.open{display:block}
+</style>
+
+<script>
+/* Remove popups completely */
+window.alert=function(){};
+window.confirm=function(){return true};
+window.prompt=function(){return null};
+
+/* Footer */
+let footer=document.createElement('footer');
+footer.innerHTML='<p>Powered by <b style="color:#fff">GlobaltechKE</b> @2026</p>'+
+'<p>All Rights Reserved</p>';
+document.getElementById('shopPage').appendChild(footer);
+
+/* Remove STK Push and eTIMS from home page */
+document.querySelectorAll('.pill').forEach(p=>{
+  if(p.textContent.includes('STK Push')||p.textContent.includes('eTIMs'))
+    p.style.display='none';
+});
+
+/* STK only appears in payment if Admin enabled it in Settings */
+function syncSTK(){
+  let pay=document.getElementById('payMethod');
+  if(pay){
+    [...pay.options].forEach(o=>{
+      if(o.text.includes('STK')) o.remove();
+    });
+    if(typeof DB!=='undefined' && DB.stk){
+      let o=document.createElement('option');
+      o.text='M-Pesa (STK Push)';
+      pay.insertBefore(o,pay.firstChild);
+    }
+  }
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.includes('Order via WhatsApp'))
+      b.textContent='Order via WhatsApp';
+  });
+}
+setInterval(syncSTK,800);
+
+/* Admin buttons to left sidebar */
+let adminPage=document.getElementById('adminPage');
+let tabs=adminPage.querySelector('.tabs');
+let sidebar=document.createElement('aside');
+sidebar.id='adminSidebar';
+sidebar.innerHTML='<h2>Admin Menu</h2>';
+let overlay=document.createElement('div');
+overlay.id='sideOverlay';
+let menuBtn=document.createElement('button');
+menuBtn.id='adminMenuBtn';
+menuBtn.className='btn';
+menuBtn.textContent='☰ Admin Menu';
+adminPage.insertBefore(menuBtn,adminPage.firstChild);
+document.body.appendChild(overlay);
+document.body.appendChild(sidebar);
+sidebar.appendChild(tabs);
+function closeAdminSidebar(){
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+}
+menuBtn.onclick=()=>{
+  sidebar.classList.add('open');
+  overlay.classList.add('open');
+};
+overlay.onclick=closeAdminSidebar;
+tabs.querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click',closeAdminSidebar);
+});
+
+/* Kiswahili / English */
+let lang=localStorage.getItem('furLang')||'en';
+let words={
+'Shop':'Duka','Cart':'Kikapu','Admin Login':'Ingia Admin',
+'Team Login':'Ingia Timu','Furniture - All Types':'Samani - Aina Zote',
+'Services - Free Delivery and Repairs':'Huduma - Usafirishaji Bure na Matengenezo',
+'Customer Reviews':'Maoni ya Wateja','Rate Us:':'Tupe Nyota:',
+'Post Review':'Tuma Maoni','Track / Debt Check - Pay Slowly':'Angalia Deni - Lipa Polepole',
+'Check':'Angalia','Cart / Add to Cart':'Kikapu','Payment Method':'Njia ya Malipo',
+'Pay Slowly Plan':'Mpango wa Kulipa Polepole','Order via WhatsApp':'Agiza kwa WhatsApp',
+'Add to Cart':'Weka Kikafuni','View':'Tazama','Login':'Ingia',
+'Forgot Password?':'Umesahau Password?','Remember Me':'Nikumbuke',
+'Dashboard':'Dashibodi','Products / Services':'Bidhaa / Huduma',
+'Orders':'Oda','Debts and Creditors':'Madeni','Team / Branches':'Timu / Matawi',
+'Reports':'Ripoti','Audit Logs':'Kumbukumbu','Settings':'Mipangilio',
+'Logout':'Toka','Free Delivery - Repairs - Pay Slowly':'Usafirishaji Bure - Matengenezo - Lipa Polepole'
+};
+let placeholders={
+'Your Name':'Jina Lako','Your Review':'Maoni Yako',
+'Enter Name to check Balance':'Weka Jina kuangalia Deni',
+'Customer Name':'Jina la Mteja','Phone e.g 0792485344':'Simu mfano 0792485344',
+'Location / Delivery Address':'Mahali / Anwani ya Kufikisha',
+'Username':'Jina la Mtumiaji','Password':'Nenosiri'
+};
+function translatePage(){
+  document.querySelectorAll('button,h1,h2,h3,small,label,span,b').forEach(e=>{
+    if(e.children.length)return;
+    let t=e.textContent.trim();
+    if(lang=='sw' && words[t]) e.textContent=e.textContent.replace(t,words[t]);
+    if(lang=='en'){
+      let en=Object.keys(words).find(k=>words[k]==t);
+      if(en)e.textContent=e.textContent.replace(t,en);
+    }
+  });
+  document.querySelectorAll('input,textarea').forEach(e=>{
+    if(lang=='sw' && placeholders[e.placeholder])
+      e.placeholder=placeholders[e.placeholder];
+    if(lang=='en'){
+      let en=Object.keys(placeholders).find(k=>placeholders[k]==e.placeholder);
+      if(en)e.placeholder=en;
+    }
+  });
+  langBtn.textContent=lang=='en'?'Kiswahili':'English';
+}
+let langBtn=document.createElement('button');
+langBtn.className='btn';
+langBtn.onclick=()=>{
+  lang=lang=='en'?'sw':'en';
+  localStorage.setItem('furLang',lang);
+  translatePage();
+};
+document.querySelector('.navBtns').appendChild(langBtn);
+translatePage();
+setInterval(translatePage,1000);
+</script><style>
+/* Deep green background */
+body{background:#004d26!important}
+header{background:#004d26!important}
+footer{background:#004d26!important}
+.btn,.btn2,.btn3,.btn4,button{background:#004d26!important;
+color:#fff!important;border-color:#004d26!important}
+.badge,.cartbar,.wa{background:#004d26!important}
+.card,.prod,.adminBox,.deliveryBox,.pill{background:#fff!important}
+h1,h2,h3,.price,b{color:#004d26!important}
+header h1,header small{color:#fff!important}
+</style>
+
+<script>
+/* Meru Town button becomes Delivery Regions */
+let branchSelect=document.getElementById('branchSel');
+if(branchSelect && !branchSelect.querySelector('option[value=""]')){
+  let label=document.createElement('option');
+  label.value='';
+  label.textContent='Delivery Regions';
+  label.disabled=true;
+  label.selected=true;
+  branchSelect.insertBefore(label,branchSelect.firstChild);
+  branchSelect.selectedIndex=0;
+}
+
+/* Remove Pay Slowly button/pill */
+document.querySelectorAll('.pill').forEach(p=>{
+  if(p.textContent.includes('Pay Slowly:')) p.remove();
+});
+</script><style>
+/* Remove cart button/bar from the bottom */
+.cartbar{display:none!important}
+</style><style>
+/* Hide receipt printing on buyer/cart side */
+#cartPage button[onclick*="printReceipt"],
+#receiptArea button{display:none!important}
+@media print{
+  body *{visibility:hidden!important}
+  #adminReceiptArea,#adminReceiptArea *{visibility:visible!important}
+  #adminReceiptArea{position:absolute;left:0;top:0;width:100%}
+}
+</style>
+
+<script>
+/* Admin receipt printing under Orders */
+let adminOrdersBox=document.getElementById('aOrders');
+let adminReceiptArea=document.createElement('div');
+adminReceiptArea.id='adminReceiptArea';
+let adminReceiptBtns=document.createElement('div');
+adminReceiptBtns.id='adminReceiptBtns';
+adminOrdersBox.appendChild(adminReceiptArea);
+adminOrdersBox.appendChild(adminReceiptBtns);
+
+function receiptPhone(o){
+  let p=String(o.phone||o.custPhone||o.customerPhone||'').replace(/\D/g,'');
+  if(p.startsWith('0'))p='254'+p.slice(1);
+  return p;
+}
+function adminReceiptText(o){
+  let items=o.items||o.cart||[];
+  let itemText=Array.isArray(items)
+    ?items.map(x=>typeof x=='string'?x:
+      (x.name||'Item')+' - Ksh '+Number(x.sell||x.price||0).toLocaleString()).join('\n')
+    :String(items);
+  return 'PRIME FURNITURE SHOP - RECEIPT\n'+
+  'Branch: '+(o.branch||'Meru Town')+'\n'+
+  'Date: '+(o.date||new Date().toLocaleString())+'\n'+
+  'Customer: '+(o.name||o.custName||o.customer||'')+'\n'+
+  'Phone: '+(o.phone||o.custPhone||'')+'\n'+
+  'Items:\n'+itemText+'\n'+
+  'Total: Ksh '+Number(o.total||0).toLocaleString()+'\n'+
+  'Payment: '+(o.pay||o.payment||o.payMethod||'')+
+  (o.plan?' | Plan: '+o.plan:'')+'\n'+
+  'Free Delivery + Free Assembly! Thank you so much!';
+}
+function adminPrintReceipt(i){
+  let o=DB.orders[i];if(!o)return;
+  adminReceiptArea.innerHTML=
+    '<div class="adminBox"><pre style="white-space:pre-wrap;font-family:Arial">'+
+    adminReceiptText(o).replace(/</g,'&lt;')+'</pre></div>';
+  window.print();
+}
+function adminWaReceipt(i){
+  let o=DB.orders[i];if(!o)return;
+  let p=receiptPhone(o);
+  if(!p){
+    adminReceiptArea.innerHTML=
+      '<p><b>This order has no client WhatsApp number.</b></p>';
+    return;
+  }
+  window.open('https://wa.me/'+p+'?text='+
+    encodeURIComponent(adminReceiptText(o)),'_blank');
+}
+let lastOrdersSignature='';
+function renderAdminReceiptButtons(){
+  if(typeof DB=='undefined'||!DB.orders)return;
+  let sig=JSON.stringify(DB.orders);
+  if(sig==lastOrdersSignature)return;
+  lastOrdersSignature=sig;
+  adminReceiptBtns.innerHTML='<h3>Receipt Printing</h3>'+
+    (DB.orders.length?DB.orders.map((o,i)=>
+      '<div class="adminBox"><b>'+
+      (o.name||o.custName||o.customer||'Customer')+'</b> - '+
+      (o.phone||o.custPhone||'No phone')+
+      ' - Ksh '+Number(o.total||0).toLocaleString()+'<br>'+
+      '<button class="btn" onclick="adminPrintReceipt('+i+')">'+
+      'Print / Bluetooth Print</button> '+
+      '<button class="btn" onclick="adminWaReceipt('+i+')">'+
+      'Send Receipt via WhatsApp</button></div>'
+    ).join(''):'<p>No orders yet</p>');
+}
+renderAdminReceiptButtons();
+setInterval(renderAdminReceiptButtons,800);
+</script><script>
+/* Instalment plan settings - Admin can edit */
+let instSet=JSON.parse(localStorage.getItem('furInstalment')||
+'{"deposit":40,"markup":10,"months":"3,6,12"}');
+function saveInstSet(){localStorage.setItem('furInstalment',JSON.stringify(instSet))}
+function cartCashTotal(){
+  return (typeof cart!=='undefined'?cart:[]).reduce((s,x)=>
+    s+Number(x.sell||x.price||0)*(1-Number(x.disc||0)/100),0);
+}
+function instalmentCalc(cash,months){
+  let overall=Math.round(cash*(1+instSet.markup/100));
+  let deposit=Math.round(cash*instSet.deposit/100);
+  let balance=Math.max(0,overall-deposit);
+  return {cash:Math.round(cash),overall,deposit,balance,
+    months,monthly:months?Math.ceil(balance/months):balance};
+}
+
+/* Buyer instalment box in Cart */
+let instBox=document.createElement('div');
+instBox.className='adminBox';
+instBox.innerHTML='<h3>Payment by Instalments</h3>'+
+'<label>Choose Months</label><select id="instMonths"></select>'+
+'<div id="instDetails"></div>';
+document.querySelector('#cartPage .card').appendChild(instBox);
+function renderInstalment(){
+  let sel=document.getElementById('instMonths');
+  let months=instSet.months.split(',').map(x=>parseInt(x)).filter(x=>x>0);
+  if(sel.options.length!=months.length)
+    sel.innerHTML=months.map(m=>'<option value="'+m+'">'+m+' Months</option>').join('');
+  let c=instalmentCalc(cartCashTotal(),parseInt(sel.value||months[0]||3));
+  document.getElementById('instDetails').innerHTML=
+    'Cash Price: <b>Ksh '+c.cash.toLocaleString()+'</b><br>'+
+    'Instalment Total: <b>Ksh '+c.overall.toLocaleString()+'</b> '+
+    '('+instSet.markup+'% higher than cash price)<br>'+
+    'Deposit to Pay Now ('+instSet.deposit+'% of Cash Price): '+
+    '<b>Ksh '+c.deposit.toLocaleString()+'</b><br>'+
+    'Balance: <b>Ksh '+c.balance.toLocaleString()+'</b><br>'+
+    'Monthly Instalment: <b>Ksh '+c.monthly.toLocaleString()+
+    ' for '+c.months+' months</b>';
+  return c;
+}
+document.getElementById('instMonths').onchange=renderInstalment;
+setInterval(renderInstalment,800);
+
+/* Save instalment plan to the order after checkout */
+document.querySelectorAll('#cartPage button').forEach(b=>{
+  if(b.textContent.includes('Order via WhatsApp')){
+    b.addEventListener('click',()=>{
+      let before=DB.orders.length;
+      let plan=renderInstalment();
+      setTimeout(()=>{
+        if(DB.orders.length>before){
+          let o=DB.orders[DB.orders.length-1];
+          o.instalment={...plan,paid:plan.deposit,
+            start:new Date().toISOString()};
+          save();
+        }
+      },300);
+    });
+  }
+});
+
+/* Buyer check remaining amount and time */
+let checkBox=document.createElement('div');
+checkBox.className='card';
+checkBox.innerHTML='<h2>Check Instalment Balance</h2>'+
+'<input id="instPhone" placeholder="Enter Phone Number Used to Order">'+
+'<button class="btn" onclick="checkInstalment()">Check Balance</button>'+
+'<div id="instResult"></div>';
+document.getElementById('shopPage').appendChild(checkBox);
+function normPhone(p){p=String(p||'').replace(/\D/g,'');
+  return p.startsWith('0')?'254'+p.slice(1):p}
+function checkInstalment(){
+  let p=normPhone(document.getElementById('instPhone').value);
+  let list=DB.orders.filter(o=>o.instalment&&
+    normPhone(o.phone||o.custPhone)==p);
+  document.getElementById('instResult').innerHTML=list.length?
+    list.map(o=>{
+      let x=o.instalment;
+      let remaining=Math.max(0,x.overall-Number(x.paid||0));
+      let monthsLeft=remaining?Math.ceil(remaining/x.monthly):0;
+      let end=new Date(x.start);
+      end.setMonth(end.getMonth()+x.months);
+      return '<div class="adminBox">'+
+      'Instalment Total: <b>Ksh '+x.overall.toLocaleString()+'</b><br>'+
+      'Deposit Paid: Ksh '+x.deposit.toLocaleString()+'<br>'+
+      'Total Paid: <b>Ksh '+Number(x.paid||0).toLocaleString()+'</b><br>'+
+      'Remaining Amount: <b>Ksh '+remaining.toLocaleString()+'</b><br>'+
+      'Monthly Instalment: Ksh '+x.monthly.toLocaleString()+'<br>'+
+      'Time Remaining: <b>'+monthsLeft+' month(s)</b><br>'+
+      'Finish By: <b>'+end.toLocaleDateString()+'</b></div>';
+    }).join('')
+    :'<p>No instalment order found for that phone number.</p>';
+}
+
+/* Admin edit instalment plan + Backup / Restore */
+let adminInst=document.createElement('div');
+adminInst.innerHTML='<h3>Instalment Plan Settings</h3>'+
+'<label>Deposit % of Cash Price</label>'+
+'<input id="instDeposit" type="number" value="'+instSet.deposit+'">'+
+'<label>Instalment Markup % Above Cash Price</label>'+
+'<input id="instMarkup" type="number" value="'+instSet.markup+'">'+
+'<label>Months Options e.g. 3,6,12</label>'+
+'<input id="instMonthsSet" value="'+instSet.months+'">'+
+'<button class="btn" onclick="saveInstalmentSettings()">'+
+'Save Instalment Settings</button>'+
+'<h3>Backup and Restore</h3>'+
+'<button class="btn" onclick="downloadBackup()">Download Backup</button> '+
+'<label>Restore Backup File</label>'+
+'<input type="file" id="restoreFile" accept=".json,application/json">'+
+'<button class="btn" onclick="restoreBackup()">Restore Backup</button>'+
+'<p id="backupMsg"></p>';
+document.getElementById('aSettings').appendChild(adminInst);
+function saveInstalmentSettings(){
+  instSet.deposit=Number(document.getElementById('instDeposit').value||40);
+  instSet.markup=Number(document.getElementById('instMarkup').value||10);
+  instSet.months=document.getElementById('instMonthsSet').value||'3,6,12';
+  saveInstSet();renderInstalment();
+  document.getElementById('backupMsg').textContent='Instalment settings saved.';
+}
+function downloadBackup(){
+  let data={furDB:localStorage.getItem('furDB'),
+    teamPerms:localStorage.getItem('teamPerms'),
+    furLang:localStorage.getItem('furLang'),
+    furInstalment:localStorage.getItem('furInstalment')};
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],
+    {type:'application/json'}));
+  a.download='prime-furniture-backup.json';
+  a.click();URL.revokeObjectURL(a.href);
+}
+function restoreBackup(){
+  let f=document.getElementById('restoreFile').files[0];
+  if(!f){document.getElementById('backupMsg').textContent=
+    'Choose backup file first.';return}
+  let r=new FileReader();
+  r.onload=()=>{
+    try{
+      let d=JSON.parse(r.result);
+      Object.keys(d).forEach(k=>{
+        if(d[k]!=null)localStorage.setItem(k,d[k]);
+      });
+      document.getElementById('backupMsg').textContent=
+        'Backup restored. Reloading...';
+      setTimeout(()=>location.reload(),600);
+    }catch(e){
+      document.getElementById('backupMsg').textContent='Invalid backup file.';
+    }
+  };
+  r.readAsText(f);
+}
+
+/* Admin record instalment payments under Orders */
+let payBox=document.createElement('div');
+document.getElementById('aOrders').appendChild(payBox);
+let lastPaySig='';
+function renderInstalmentPayments(){
+  let sig=JSON.stringify(DB.orders);
+  if(sig==lastPaySig)return;lastPaySig=sig;
+  payBox.innerHTML='<h3>Record Instalment Payment</h3>'+
+   DB.orders.map((o,i)=>o.instalment?
+    '<div class="adminBox"><b>'+(o.name||o.custName||'Customer')+
+    '</b> - Remaining Ksh '+
+    Math.max(0,o.instalment.overall-o.instalment.paid).toLocaleString()+
+    '<input id="instPay'+i+'" type="number" placeholder="Amount Paid">'+
+    '<button class="btn" onclick="recordInstPay('+i+')">'+
+    'Record Payment</button></div>':'').join('');
+}
+function recordInstPay(i){
+  let amt=Number(document.getElementById('instPay'+i).value||0);
+  if(amt<=0)return;
+  DB.orders[i].instalment.paid+=amt;save();lastPaySig='';
+  renderInstalmentPayments();
+}
+setInterval(renderInstalmentPayments,800);
+</script><style>
+html,body{background:#004d26!important;background-image:none!important}
+header,footer{background:#004d26!important;background-image:none!important}
+footer,footer p,footer b{color:#fff!important}
+</style>
+
+<script>
+/* Move footer to the very bottom, below Check Instalment Balance */
+let shop=document.getElementById('shopPage');
+let foot=shop.querySelector('footer');
+if(foot){
+  foot.innerHTML='<p>Powered by <b>GlobaltechKE</b> @2026</p>'+
+                 '<p>All Rights Reserved</p>';
+  shop.appendChild(foot);
+}
+</script><script>
+/* Order status, tracking, cancellation, payment references */
+DB.orders.forEach(o=>{if(!o.status)o.status='Pending'});
+DB.payRefs=DB.payRefs||[];
+save();
+
+function paidAmount(o){
+  return o.instalment?Number(o.instalment.paid||0):
+    Number(o.deposit||o.paid||0);
+}
+
+/* Buyer: payment reference + order tracking */
+let trackBox=document.createElement('div');
+trackBox.className='card';
+trackBox.innerHTML=
+'<h2>Submit Instalment Payment Reference</h2>'+
+'<input id="refPhone" placeholder="Phone Number Used to Order">'+
+'<input id="refCode" placeholder="M-Pesa Payment Reference e.g. QK12ABC345">'+
+'<input id="refAmount" type="number" placeholder="Amount Paid">'+
+'<button class="btn" onclick="submitPayRef()">Submit Payment Reference</button>'+
+'<p id="refMsg"></p>'+
+'<h2>Track My Online Order</h2>'+
+'<input id="trackPhone" placeholder="Enter Phone Number Used to Order">'+
+'<button class="btn" onclick="trackOrders()">Track Order</button>'+
+'<div id="trackResult"></div>';
+let shopPageEl=document.getElementById('shopPage');
+shopPageEl.appendChild(trackBox);
+let footEl=shopPageEl.querySelector('footer');
+if(footEl)shopPageEl.appendChild(footEl);
+
+function submitPayRef(){
+  let phone=normPhone(document.getElementById('refPhone').value);
+  let code=document.getElementById('refCode').value.trim().toUpperCase();
+  let amount=Number(document.getElementById('refAmount').value||0);
+  let msg=document.getElementById('refMsg');
+  if(!phone||!code||amount<=0){
+    msg.textContent='Enter phone number, payment reference and amount.';
+    return;
+  }
+  if(DB.payRefs.some(r=>r.code==code)){
+    msg.textContent='That payment reference has already been submitted.';
+    return;
+  }
+  let orderIndex=DB.orders.findIndex(o=>o.instalment&&
+    normPhone(o.phone||o.custPhone)==phone&&o.status!='Cancelled');
+  if(orderIndex<0){
+    msg.textContent='No instalment order found for that phone number.';
+    return;
+  }
+  DB.payRefs.push({code,amount,phone,orderIndex,
+    status:'Pending Confirmation',date:new Date().toLocaleString()});
+  save();
+  msg.textContent='Payment reference submitted. Balance will drop after Admin confirms it.';
+}
+function trackOrders(){
+  let phone=normPhone(document.getElementById('trackPhone').value);
+  let list=DB.orders.map((o,i)=>({o,i})).filter(x=>
+    normPhone(x.o.phone||x.o.custPhone)==phone);
+  document.getElementById('trackResult').innerHTML=list.length?
+    list.map(({o,i})=>{
+      let remaining=o.instalment?
+        Math.max(0,o.instalment.overall-o.instalment.paid):0;
+      return '<div class="adminBox">'+
+      'Order '+(i+1)+': <b>Ksh '+Number(o.total||0).toLocaleString()+'</b><br>'+
+      'Status: <b>'+o.status+'</b><br>'+
+      (o.instalment?'Instalment Balance: <b>Ksh '+
+        remaining.toLocaleString()+'</b><br>':'')+
+      (o.status=='Pending'?
+        '<button class="btn" onclick="cancelOrder('+i+')">'+
+        'Cancel Order</button>':'')+
+      '</div>';
+    }).join('')
+    :'<p>No online order found for that phone number.</p>';
+}
+function cancelOrder(i){
+  let o=DB.orders[i];
+  if(!o||o.status!='Pending')return;
+  o.status='Cancelled';
+  o.refundDue=paidAmount(o);
+  o.refundAlert=true;
+  save();trackOrders();
+}
+
+/* Admin: confirm payment references, change status, refund alerts */
+let adminTrackBox=document.createElement('div');
+document.getElementById('aOrders').appendChild(adminTrackBox);
+let lastTrackSig='';
+function renderAdminTracking(){
+  let sig=JSON.stringify([DB.orders,DB.payRefs]);
+  if(sig==lastTrackSig)return;
+  lastTrackSig=sig;
+  let refunds=DB.orders.map((o,i)=>({o,i}))
+    .filter(x=>x.o.refundAlert);
+  adminTrackBox.innerHTML=
+  '<h3>Refund Alerts</h3>'+
+  (refunds.length?refunds.map(({o,i})=>
+    '<div class="adminBox"><b>REFUND ALERT:</b> '+
+    (o.name||o.custName||'Customer')+' cancelled the order. '+
+    'Refund <b>Ksh '+Number(o.refundDue||0).toLocaleString()+
+    '</b> to '+(o.phone||o.custPhone||'')+'<br>'+
+    '<button class="btn" onclick="markRefunded('+i+')">'+
+    'Mark Refunded</button></div>').join('')
+    :'<p>No refund alerts</p>')+
+
+  '<h3>Payment References to Confirm</h3>'+
+  (DB.payRefs.length?DB.payRefs.map((r,i)=>
+    '<div class="adminBox"><b>'+r.code+'</b> - Ksh '+
+    Number(r.amount).toLocaleString()+' - '+r.phone+
+    '<br>Status: <b>'+r.status+'</b> - '+r.date+'<br>'+
+    (r.status=='Pending Confirmation'?
+      '<button class="btn" onclick="confirmPayRef('+i+')">'+
+      'Confirm Payment</button> '+
+      '<button class="btn" onclick="rejectPayRef('+i+')">'+
+      'Reject</button>':'')+
+    '</div>').join('')
+    :'<p>No payment references submitted</p>')+
+
+  '<h3>Online Order Status</h3>'+
+  DB.orders.map((o,i)=>
+    '<div class="adminBox"><b>'+
+    (o.name||o.custName||'Customer')+'</b> - '+
+    (o.phone||o.custPhone||'')+' - Ksh '+
+    Number(o.total||0).toLocaleString()+'<br>'+
+    '<select onchange="setOrderStatus('+i+',this.value)">'+
+    ['Pending','Approved','On Transit','Delivered','Cancelled']
+      .map(s=>'<option '+(o.status==s?'selected':'')+'>'+s+'</option>')
+      .join('')+
+    '</select></div>').join('');
+}
+function confirmPayRef(i){
+  let r=DB.payRefs[i];
+  if(!r||r.status!='Pending Confirmation')return;
+  let o=DB.orders[r.orderIndex];
+  if(o&&o.instalment)o.instalment.paid+=Number(r.amount);
+  r.status='Confirmed';
+  save();lastTrackSig='';renderAdminTracking();
+}
+function rejectPayRef(i){
+  DB.payRefs[i].status='Rejected';
+  save();lastTrackSig='';renderAdminTracking();
+}
+function setOrderStatus(i,status){
+  DB.orders[i].status=status;
+  if(status=='Cancelled'){
+    DB.orders[i].refundDue=paidAmount(DB.orders[i]);
+    DB.orders[i].refundAlert=true;
+  }
+  save();lastTrackSig='';renderAdminTracking();
+}
+function markRefunded(i){
+  DB.orders[i].refundAlert=false;
+  DB.orders[i].refunded=true;
+  save();lastTrackSig='';renderAdminTracking();
+}
+renderAdminTracking();
+setInterval(renderAdminTracking,800);
+</script><script>
+/* Save Order before ordering via WhatsApp */
+let waOrderBtn=[...document.querySelectorAll('#cartPage button')]
+  .find(b=>b.textContent.includes('Order via WhatsApp'));
+
+/* Move Payment by Instalments above the order buttons */
+let instBoxEl=[...document.querySelectorAll('#cartPage .adminBox')]
+  .find(x=>x.textContent.includes('Payment by Instalments'));
+if(waOrderBtn&&instBoxEl)
+  waOrderBtn.parentNode.insertBefore(instBoxEl,waOrderBtn);
+
+let saveOrderBtn=document.createElement('button');
+saveOrderBtn.className='btn';
+saveOrderBtn.textContent='Save Order';
+let saveOrderMsg=document.createElement('p');
+if(waOrderBtn){
+  waOrderBtn.parentNode.insertBefore(saveOrderBtn,waOrderBtn);
+  waOrderBtn.parentNode.insertBefore(saveOrderMsg,waOrderBtn);
+}
+
+let savedOrderSignature='';
+function currentOrderData(){
+  let inputs=document.querySelectorAll('#cartPage input');
+  let name=(document.getElementById('custName')||inputs[0]||{}).value||'';
+  let phone=(document.getElementById('custPhone')||inputs[1]||{}).value||'';
+  let place=(document.getElementById('custPlace')||
+    document.getElementById('deliveryPoint')||inputs[2]||{}).value||'';
+  return {name:name.trim(),phone:phone.trim(),place:place.trim(),
+    items:JSON.parse(JSON.stringify(cart||[])),
+    total:Math.round(cartCashTotal()),
+    branch:typeof branch!=='undefined'?branch:'Meru Town',
+    status:'Pending',date:new Date().toLocaleString()};
+}
+saveOrderBtn.onclick=function(){
+  let o=currentOrderData();
+  if(!cart||!cart.length){
+    saveOrderMsg.textContent='Cart is empty. Add an item first.';
+    return;
+  }
+  if(!o.name||!o.phone){
+    saveOrderMsg.textContent='Enter your name and phone number first.';
+    return;
+  }
+  let sig=JSON.stringify([o.name,o.phone,o.total,o.items]);
+  if(sig==savedOrderSignature){
+    saveOrderMsg.textContent='Order already saved. You can now order via WhatsApp.';
+    return;
+  }
+  let plan=renderInstalment();
+  o.instalment={...plan,paid:0,start:new Date().toISOString()};
+  DB.orders.push(o);
+  savedOrderSignature=sig;
+  save();
+  if(typeof renderAdmin==='function')renderAdmin();
+  saveOrderMsg.textContent=
+    'Order saved successfully. Status: Pending. Now tap Order via WhatsApp.';
+};
+
+/* Prevent WhatsApp checkout creating a duplicate of the saved order */
+if(waOrderBtn){
+  waOrderBtn.addEventListener('click',()=>{
+    let before=DB.orders.length;
+    setTimeout(()=>{
+      if(savedOrderSignature&&DB.orders.length>before){
+        DB.orders.splice(DB.orders.length-1,1);
+        save();
+      }
+    },400);
+  });
+}
+</script><script>
+/* Replace Branch button with Installment plan available */
+function replaceBranchPill(){
+  document.querySelectorAll('.pill').forEach(p=>{
+    if(p.textContent.includes('Branch:')||
+       p.textContent.includes('Installment plan available')){
+      p.textContent='Installment plan available';
+    }
+  });
+}
+replaceBranchPill();
+setInterval(replaceBranchPill,500);
+</script><script>
+/* Remove Send Follow-up/Reply to Last Customer + all Debts options */
+function removeFollowUpAndDebts(){
+  document.querySelectorAll('button').forEach(b=>{
+    let t=b.textContent.trim().toLowerCase();
+    if(t.includes('send follow-up to last customer')||
+       t.includes('send reply to last customer')||
+       t=='debts'||t=='debt'||t.includes('add debt')||
+       t.includes('record debt')){
+      b.remove();
+    }
+  });
+  document.querySelectorAll('option').forEach(o=>{
+    if(o.textContent.toLowerCase().includes('debt'))o.remove();
+  });
+  document.querySelectorAll(
+    '#aDebts,#debtList,#debtsList,.debtBox,.debtsBox'
+  ).forEach(x=>x.remove());
+  document.querySelectorAll('h2,h3').forEach(h=>{
+    if(h.textContent.trim().toLowerCase()=='debts'||
+       h.textContent.trim().toLowerCase()=='debt'){
+      let box=h.closest('.adminBox')||h.parentElement;
+      if(box)box.remove();
+    }
+  });
+}
+removeFollowUpAndDebts();
+setInterval(removeFollowUpAndDebts,500);
+
+/* Admin: Thank You + Instalment Reminder via WhatsApp */
+let msgBox=document.createElement('div');
+document.getElementById('aOrders').appendChild(msgBox);
+let lastMsgSig='';
+function renderAdminMessages(){
+  let sig=JSON.stringify(DB.orders);
+  if(sig==lastMsgSig)return;
+  lastMsgSig=sig;
+  msgBox.innerHTML='<h3>Send Message to Buyer</h3>'+
+    (DB.orders.length?DB.orders.map((o,i)=>
+      '<div class="adminBox"><b>'+
+      (o.name||o.custName||'Customer')+'</b> - '+
+      (o.phone||o.custPhone||'No phone')+'<br>'+
+      '<button class="btn" onclick="sendThankYou('+i+')">'+
+      'Send Thank You Message</button> '+
+      '<button class="btn" onclick="sendInstReminder('+i+')">'+
+      'Send Instalment Reminder</button></div>'
+    ).join(''):'<p>No orders yet</p>');
+}
+function buyerWa(i,text){
+  let o=DB.orders[i];
+  let p=normPhone(o.phone||o.custPhone);
+  if(!p)return;
+  window.open('https://wa.me/'+p+'?text='+
+    encodeURIComponent(text),'_blank');
+}
+function sendThankYou(i){
+  let o=DB.orders[i];
+  buyerWa(i,'Hello '+(o.name||o.custName||'')+
+    ', thank you so much for shopping with Prime Furniture Shop! '+
+    'We truly appreciate your support. Free Delivery + Free Assembly. '+
+    'Karibu tena!');
+}
+function sendInstReminder(i){
+  let o=DB.orders[i];
+  if(!o.instalment){
+    buyerWa(i,'Hello '+(o.name||o.custName||'')+
+      ', this is a friendly reminder from Prime Furniture Shop '+
+      'about your instalment payment. Thank you!');
+    return;
+  }
+  let x=o.instalment;
+  let remaining=Math.max(0,x.overall-Number(x.paid||0));
+  let monthsLeft=remaining?Math.ceil(remaining/x.monthly):0;
+  buyerWa(i,'Hello '+(o.name||o.custName||'')+
+    ', friendly reminder from Prime Furniture Shop. '+
+    'Your instalment balance is Ksh '+remaining.toLocaleString()+
+    '. Monthly instalment: Ksh '+x.monthly.toLocaleString()+
+    '. Time remaining: '+monthsLeft+' month(s). '+
+    'Please make your payment and submit the payment reference '+
+    'in the app for confirmation. Thank you!');
+}
+renderAdminMessages();
+setInterval(renderAdminMessages,800);
+</script><script>
+/* Order details below Save Order */
+let saveBtn=[...document.querySelectorAll('#cartPage button')]
+  .find(b=>b.textContent.trim()=='Save Order');
+let orderDetails=document.createElement('div');
+orderDetails.className='adminBox';
+orderDetails.id='orderDetailsBox';
+if(saveBtn){
+  let after=saveBtn.nextElementSibling;
+  if(after&&after.tagName=='P'){
+    after.parentNode.insertBefore(orderDetails,after.nextSibling);
+  }else{
+    saveBtn.parentNode.insertBefore(orderDetails,saveBtn.nextSibling);
+  }
+}
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function renderOrderDetails(){
+  if(!orderDetails)return;
+  if(!cart||!cart.length){
+    orderDetails.innerHTML='<h3>Order Details</h3><p>Cart is empty.</p>';
+    return;
+  }
+  let o=currentOrderData();
+  let plan=renderInstalment();
+  let sig=JSON.stringify([o.name,o.phone,o.total,o.items]);
+  let saved=sig==savedOrderSignature;
+  orderDetails.innerHTML='<h3>Order Details</h3>'+
+    'Customer: <b>'+escHtml(o.name||'-')+'</b><br>'+
+    'Phone: <b>'+escHtml(o.phone||'-')+'</b><br>'+
+    'Delivery Place: <b>'+escHtml(o.place||'-')+'</b><br>'+
+    'Branch: <b>'+escHtml(o.branch)+'</b><br>'+
+    'Items:<br>'+o.items.map(x=>
+      '- '+escHtml(x.name||'Item')+' - Ksh '+
+      Number(x.sell||x.price||0).toLocaleString()
+    ).join('<br>')+'<br>'+
+    'Cash Price: <b>Ksh '+o.total.toLocaleString()+'</b><br>'+
+    'Instalment Total: <b>Ksh '+plan.overall.toLocaleString()+'</b><br>'+
+    'Deposit: <b>Ksh '+plan.deposit.toLocaleString()+'</b><br>'+
+    'Balance: <b>Ksh '+plan.balance.toLocaleString()+'</b><br>'+
+    'Monthly Instalment: <b>Ksh '+plan.monthly.toLocaleString()+
+    ' for '+plan.months+' months</b><br>'+
+    'Status: <b>'+(saved?'Pending - Order Saved':'Not Saved Yet')+'</b>';
+}
+renderOrderDetails();
+setInterval(renderOrderDetails,500);
+</script><script>
+/* Order numbers, tracking by order number, cancel after Save Order */
+DB.orderSeq=DB.orderSeq||DB.orders.length;
+DB.orders.forEach(o=>{
+  if(!o.orderNo){
+    DB.orderSeq++;
+    o.orderNo='PF-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+
+      '-'+String(DB.orderSeq).padStart(3,'0');
+  }
+});
+save();
+
+let savedOrderNumber='';
+let orderNoBox=document.createElement('div');
+orderNoBox.className='adminBox';
+let detailsBox=document.getElementById('orderDetailsBox');
+if(detailsBox)
+  detailsBox.parentNode.insertBefore(orderNoBox,detailsBox.nextSibling);
+
+let saveOrderButton=[...document.querySelectorAll('#cartPage button')]
+  .find(b=>b.textContent.trim()=='Save Order');
+if(saveOrderButton){
+  saveOrderButton.addEventListener('click',()=>{
+    setTimeout(()=>{
+      let o=currentOrderData();
+      let sig=JSON.stringify([o.name,o.phone,o.total,o.items]);
+      if(sig!=savedOrderSignature)return;
+      let saved=[...DB.orders].reverse().find(x=>
+        x.name==o.name&&x.phone==o.phone&&x.total==o.total);
+      if(saved&&!saved.orderNo){
+        DB.orderSeq++;
+        saved.orderNo='PF-'+
+          new Date().toISOString().slice(0,10).replace(/-/g,'')+
+          '-'+String(DB.orderSeq).padStart(3,'0');
+        save();
+      }
+      if(saved)savedOrderNumber=saved.orderNo;
+      renderOrderNumberBox();
+    },100);
+  });
+}
+function savedOrder(){
+  return DB.orders.find(o=>o.orderNo==savedOrderNumber);
+}
+function renderOrderNumberBox(){
+  let o=savedOrder();
+  orderNoBox.innerHTML=o?
+    'Your Order Number: <b>'+o.orderNo+'</b><br>'+
+    'Use this order number to track your order.<br>'+
+    'Status: <b>'+o.status+'</b><br>'+
+    (o.status=='Pending'?
+      '<button class="btn" onclick="cancelSavedOrder()">'+
+      'Cancel Order</button>':'')
+    :'<b>Save your order to get an Order Number.</b>';
+}
+function cancelSavedOrder(){
+  let o=savedOrder();
+  if(!o||o.status!='Pending')return;
+  o.status='Cancelled';
+  o.refundDue=paidAmount(o);
+  o.refundAlert=true;
+  save();
+  renderOrderNumberBox();
+}
+renderOrderNumberBox();
+setInterval(renderOrderNumberBox,800);
+
+/* Track by Order Number or Phone Number */
+let trackInput=document.getElementById('trackPhone');
+if(trackInput)
+  trackInput.placeholder='Enter Order Number or Phone Number';
+trackOrders=function(){
+  let q=document.getElementById('trackPhone').value.trim().toUpperCase();
+  let phone=normPhone(q);
+  let list=DB.orders.map((o,i)=>({o,i})).filter(x=>
+    (x.o.orderNo||'').toUpperCase()==q||
+    normPhone(x.o.phone||x.o.custPhone)==phone);
+  document.getElementById('trackResult').innerHTML=list.length?
+    list.map(({o,i})=>{
+      let remaining=o.instalment?
+        Math.max(0,o.instalment.overall-o.instalment.paid):0;
+      return '<div class="adminBox">'+
+      'Order Number: <b>'+(o.orderNo||'-')+'</b><br>'+
+      'Total: <b>Ksh '+Number(o.total||0).toLocaleString()+'</b><br>'+
+      'Status: <b>'+o.status+'</b><br>'+
+      (o.instalment?'Instalment Balance: <b>Ksh '+
+        remaining.toLocaleString()+'</b><br>':'')+
+      (o.status=='Pending'?
+        '<button class="btn" onclick="cancelOrder('+i+')">Cancel Order</button>'
+        :'')+
+      '</div>';
+    }).join('')
+    :'<p>No order found. Check the order number or phone number.</p>';
+};
+
+/* Admin sees order numbers under Orders */
+let orderNoAdmin=document.createElement('div');
+document.getElementById('aOrders').appendChild(orderNoAdmin);
+let lastOrderNoSig='';
+setInterval(()=>{
+  let sig=JSON.stringify(DB.orders.map(o=>[o.orderNo,o.status]));
+  if(sig==lastOrderNoSig)return;
+  lastOrderNoSig=sig;
+  orderNoAdmin.innerHTML='<h3>Order Numbers</h3>'+
+    DB.orders.map(o=>'<div class="adminBox"><b>'+(o.orderNo||'-')+
+      '</b> - '+(o.name||o.custName||'Customer')+
+      ' - <b>'+o.status+'</b></div>').join('');
+},800);
+</script><script>
+/* Back to Home on Cart / Order Details side */
+let backHomeBtn=document.createElement('button');
+backHomeBtn.className='btn';
+backHomeBtn.textContent='Back to 🏠';
+backHomeBtn.onclick=function(){
+  show('shop');
+};
+let cartCard=document.querySelector('#cartPage .card');
+if(cartCard)cartCard.appendChild(backHomeBtn);
+</script><script>
+(function(){
+  function showHomeProducts(){
+    var shop=document.getElementById('shopPage');
+    if(shop)shop.style.display='block';
+
+    var products=[];
+    try{
+      if(typeof DB!=='undefined'&&Array.isArray(DB.products))
+        products=DB.products;
+    }catch(e){}
+
+    /* If saved products were deleted, restore starter products */
+    if(!products.length){
+      products=[
+        {name:'Modern Sofa Set',cat:'Sofas',sell:85000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800'},
+        {name:'Luxury Bed 5x6',cat:'Beds',sell:65000,img:'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800'},
+        {name:'Dining Table Set',cat:'Dining',sell:55000,img:'https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800'},
+        {name:'Wardrobe',cat:'Wardrobes',sell:48000,img:'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800'},
+        {name:'TV Stand',cat:'TV Stands',sell:28000,img:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800'},
+        {name:'Coffee Table',cat:'Tables',sell:18000,img:'https://images.unsplash.com/photo-1533090481720-856c470ea3c1?w=800'}
+      ];
+      try{
+        if(typeof DB!=='undefined'){
+          DB.products=products;
+          if(typeof save==='function')save();
+        }
+      }catch(e){}
+    }
+
+    var old=document.getElementById('pfHomeProducts');
+    if(old)old.remove();
+
+    var grid=document.createElement('div');
+    grid.id='pfHomeProducts';
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:14px';
+
+    grid.innerHTML=products.map(function(p,i){
+      return '<div style="background:#fff;color:#111;border-radius:14px;padding:12px">'+
+        '<img src="'+(p.img||p.image||'')+'" style="width:100%;height:180px;object-fit:cover;border-radius:10px">'+
+        '<h3 style="color:#004d26;margin:10px 0 4px">'+(p.name||'Furniture')+'</h3>'+
+        '<p style="margin:0 0 6px">'+(p.cat||p.category||'')+'</p>'+
+        '<b style="color:#004d26">Ksh '+Number(p.sell||p.price||0).toLocaleString()+'</b><br>'+
+        '<button data-add="'+i+'" style="background:#004d26;color:#fff;border:0;border-radius:8px;padding:10px 14px;margin-top:10px;cursor:pointer">Add to Cart</button>'+
+        '</div>';
+    }).join('');
+
+    var cards=shop?shop.querySelectorAll('.card'):[];
+    var delivery=null;
+    cards.forEach(function(c){
+      if(c.textContent.indexOf('Delivery Points')>-1)delivery=c;
+    });
+    if(delivery&&delivery.parentNode)
+      delivery.parentNode.insertBefore(grid,delivery.nextSibling);
+    else if(shop)shop.appendChild(grid);
+    else document.body.appendChild(grid);
+
+    grid.querySelectorAll('[data-add]').forEach(function(btn){
+      btn.onclick=function(){
+        var i=Number(btn.getAttribute('data-add'));
+        try{
+          if(typeof addCart==='function'){addCart(i);return}
+          if(typeof addToCart==='function'){addToCart(i);return}
+          if(typeof cart!=='undefined'){
+            cart.push(products[i]);
+            if(typeof renderCart==='function')renderCart();
+          }
+        }catch(e){}
+        btn.textContent='Added to Cart';
+      };
+    });
+  }
+
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',showHomeProducts);
+  else showHomeProducts();
+  setTimeout(showHomeProducts,800);
+})();
+</script><script>
+/* Fix: extra products below footer must not come back */
+setInterval(function(){
+  ['pfHomeProducts','homeProductsFallback'].forEach(function(id){
+    var x=document.getElementById(id);
+    if(x)x.remove();
+  });
+  var shop=document.getElementById('shopPage');
+  var foot=shop.querySelector('footer');
+  if(foot&&shop.lastElementChild!==foot)shop.appendChild(foot);
+},300);
+if(!Array.isArray(DB.serv))DB.serv=[];
+renderProducts();
+</script><script>
+/* Contact input for follow-up message */
+var followBtn=[...document.querySelectorAll('button')]
+  .find(b=>b.textContent.includes('Send Follow-up via WhatsApp'));
+var contactLabel=document.createElement('label');
+contactLabel.textContent='Customer WhatsApp Number';
+var contactInput=document.createElement('input');
+contactInput.id='followPhone';
+contactInput.placeholder='e.g. 0792485344';
+if(followBtn){
+  followBtn.parentNode.insertBefore(contactLabel,followBtn);
+  followBtn.parentNode.insertBefore(contactInput,followBtn);
+}
+setInterval(function(){
+  var last=DB.orders[DB.orders.length-1];
+  if(last&&last.phone&&!contactInput.value)
+    contactInput.value=last.phone;
+},800);
+
+sendFollow=function(){
+  var p=String(contactInput.value||'').replace(/\D/g,'');
+  if(!p)return;
+  if(p.startsWith('0'))p='254'+p.slice(1);
+  window.open('https://wa.me/'+p+'?text='+
+    encodeURIComponent(document.getElementById('followMsg').value),
+    '_blank');
+};
+</script><script>
+/* Fix: admin tabs must open even after Debts removal */
+aTab=function(t){
+  if(!isAdmin()&&['dash','debts','team','reports','audit','settings'].includes(t))return;
+  ['dash','products','orders','debts','team','reports','audit','settings']
+  .forEach(function(x){
+    var el=document.getElementById('a'+x.charAt(0).toUpperCase()+x.slice(1));
+    if(el)el.classList.add('hidden');
+  });
+  var target=document.getElementById('a'+t.charAt(0).toUpperCase()+t.slice(1));
+  if(target)target.classList.remove('hidden');
+  try{applyPerms()}catch(e){}
+  if(target)target.classList.remove('hidden');
+};
+</script><style>
+/* Enlarge the 3 lines (hamburger icon) */
+#adminMenuBtn{
+  font-size:34px!important;
+  padding:14px 22px!important;
+  min-height:64px!important;
+  line-height:1!important;
+}
+</style><script>
+(function(){
+  function orderIndexForBox(box){
+    var html=box.innerHTML;
+    var m=html.match(/(?:adminPrintReceipt|adminWaReceipt|recordInstPay|sendThankYou|sendInstReminder|setOrderStatus|markRefunded)\((\d+)/);
+    if(m)return Number(m[1]);
+    var text=box.textContent;
+    for(var i=0;i<DB.orders.length;i++){
+      var o=DB.orders[i];
+      if(o.orderNo&&text.indexOf(o.orderNo)>-1)return i;
+    }
+    for(var j=0;j<DB.orders.length;j++){
+      var x=DB.orders[j];
+      if(x.phone&&text.indexOf(x.phone)>-1)return j;
+    }
+    var boxes=[...box.parentNode.querySelectorAll(':scope > .adminBox')];
+    return boxes.indexOf(box);
+  }
+  function addSelections(){
+    document.querySelectorAll('#aOrders .adminBox').forEach(function(box){
+      if(box.querySelector('.orderSelectBox'))return;
+      var index=orderIndexForBox(box);
+      if(index<0||index>=DB.orders.length)return;
+      var c=document.createElement('input');
+      c.type='checkbox';
+      c.className='orderSelectBox';
+      c.value=index;
+      c.style.cssText='display:inline-block!important;width:22px!important;'+
+        'height:22px!important;margin:0 12px 8px 0!important;'+
+        'vertical-align:middle;accent-color:#004d26;cursor:pointer';
+      c.addEventListener('change',function(){
+        document.querySelectorAll('.orderSelectBox[value="'+index+'"]')
+          .forEach(function(x){x.checked=c.checked});
+      });
+      box.insertBefore(c,box.firstChild);
+    });
+  }
+  addSelections();
+  setInterval(addSelections,400);
+})();
+</script><script>
+(function(){
+  function ensureDeleteButton(){
+    var box=document.getElementById('aOrders');
+    if(!box)return;
+    var btn=document.getElementById('deleteSelectedOrderBtn');
+    if(!btn){
+      btn=document.createElement('button');
+      btn.id='deleteSelectedOrderBtn';
+      btn.className='btn';
+      btn.textContent='Delete Selected Order';
+      btn.style.cssText='display:block!important;margin:12px 0!important;'+
+        'font-size:18px!important;padding:16px 22px!important';
+      btn.onclick=function(){
+        if(!isAdmin())return;
+        var checked=[...new Set(
+          [...document.querySelectorAll('.orderSelectBox:checked')]
+          .map(function(c){return Number(c.value)}))]
+          .sort(function(a,b){return b-a});
+        if(!checked.length)return;
+        checked.forEach(function(i){DB.orders.splice(i,1)});
+        save();
+        try{renderAll()}catch(e){}
+      };
+      var h=box.querySelector('h2');
+      if(h)h.after(btn);
+      else box.insertBefore(btn,box.firstChild);
+    }
+  }
+  ensureDeleteButton();
+  setInterval(ensureDeleteButton,400);
+})();
+</script><script>
+(function(){
+  function splitOrderLines(){
+    var list=document.getElementById('ordersList');
+    if(!list)return;
+    if(list.querySelectorAll('.orderLine').length===DB.orders.length)return;
+    var lines=list.innerHTML.split(/<br\s*\/?>/i)
+      .filter(function(s){return s.trim()});
+    if(lines.length!==DB.orders.length)return;
+    list.innerHTML=lines.map(function(line,i){
+      return '<div class="orderLine" style="padding:10px 0;'+
+        'border-bottom:1px solid #ddd">'+
+        '<input type="checkbox" class="orderSelectBox" value="'+i+'" '+
+        'style="display:inline-block!important;width:22px!important;'+
+        'height:22px!important;margin-right:12px!important;'+
+        'vertical-align:middle;accent-color:#004d26;cursor:pointer">'+
+        line+'</div>';
+    }).join('');
+    list.querySelectorAll('.orderSelectBox').forEach(function(c){
+      c.addEventListener('change',function(){
+        document.querySelectorAll(
+          '.orderSelectBox[value="'+c.value+'"]')
+          .forEach(function(x){x.checked=c.checked});
+      });
+    });
+  }
+  splitOrderLines();
+  setInterval(splitOrderLines,400);
+})();
+</script><style>
+@media(max-width:768px){
+  html,body{overflow-x:hidden!important;max-width:100%!important}
+  *{box-sizing:border-box!important}
+  header{padding:16px 14px!important;min-height:0!important;height:auto!important}
+  header h1{font-size:24px!important;line-height:1.2!important}
+  header p{font-size:15px!important}
+  header img{width:64px!important;height:64px!important}
+  nav,.nav,header nav{
+    display:flex!important;flex-wrap:wrap!important;
+    justify-content:center!important;align-items:center!important;
+    gap:8px!important;margin-top:14px!important;padding:0!important}
+  nav a,nav button,nav select,.nav a,.nav button{
+    width:auto!important;margin:0!important;
+    padding:10px 14px!important;font-size:15px!important}
+  .grid,#productGrid,.products{
+    grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  img{max-width:100%!important;height:auto}
+  input,select,textarea{font-size:16px!important;max-width:100%!important}
+  .adminBox,.card{max-width:100%!important;overflow-wrap:break-word}
+  table{display:block!important;overflow-x:auto!important}
+}
+@media(max-width:420px){
+  .grid,#productGrid,.products{grid-template-columns:1fr 1fr!important}
+  header h1{font-size:21px!important}
+}
+</style><script>
+(function(){
+  var header=document.querySelector('header');
+  var logo=header.querySelector('.logo');
+  var title=logo.querySelector('div');
+  function byOnclick(v){
+    return [...header.querySelectorAll('button')].find(function(b){
+      return (b.getAttribute('onclick')||'').indexOf(v)>-1});
+  }
+  var shop=byOnclick("show('shop')"),cartBtn=byOnclick("show('cart')");
+  var count=document.getElementById('cartCount');
+  var icon='width:46px!important;height:46px!important;flex:0 0 46px!important;'+
+    'min-height:0!important;padding:8px!important;margin:0!important;'+
+    'background:transparent!important;box-shadow:none!important;color:#fff!important;'+
+    'position:relative!important;display:flex!important;align-items:center;justify-content:center';
+  shop.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>';
+  shop.style.cssText=icon;
+  cartBtn.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 3h2l2.6 12.5a1.8 1.8 0 0 0 1.8 1.5h8.9a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6"/><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="17.5" cy="20.5" r="1.6"/></svg>';
+  cartBtn.style.cssText=icon;
+  count.style.cssText='position:absolute;top:0;right:0;background:#e11d48;color:#fff;'+
+    'border-radius:50%;min-width:20px;height:20px;font-size:12px;font-weight:800;'+
+    'display:flex;align-items:center;justify-content:center';
+  cartBtn.appendChild(count);
+  title.after(shop);shop.after(cartBtn);
+
+  var burger=document.createElement('button');
+  burger.id='finalBurger';burger.textContent='☰';
+  burger.style.cssText='position:fixed;top:12px;right:12px;z-index:10000;'+
+    'width:48px!important;height:48px!important;min-height:0!important;'+
+    'font-size:26px;background:transparent!important;box-shadow:none!important;'+
+    'color:#fff!important;border:0;cursor:pointer';
+  document.body.appendChild(burger);
+  var panel=document.createElement('div');
+  panel.style.cssText='display:none;position:fixed;top:64px;right:12px;z-index:9999;'+
+    'background:#fff;border-radius:14px;padding:12px;width:230px;'+
+    'box-shadow:0 10px 30px #0005;flex-direction:column;gap:8px';
+  document.body.appendChild(panel);
+  burger.onclick=function(){
+    panel.style.display=panel.style.display==='flex'?'none':'flex'};
+  [document.getElementById('branchSel'),
+   byOnclick("setLoginMode('admin')"),
+   byOnclick("setLoginMode('team')")].forEach(function(el){
+    if(el){el.style.cssText='display:block!important;width:100%!important;'+
+      'margin:0!important;color:#111!important';panel.appendChild(el)}
+  });
+  [...header.querySelectorAll('button')].forEach(function(b){
+    if(['Kiswahili','English'].indexOf(b.textContent.trim())>-1){
+      b.style.cssText='display:block!important;width:100%!important;'+
+        'margin:0!important;color:#111!important';panel.appendChild(b)}
+  });
+  var nav=header.querySelector('.navBtns');
+  if(nav)nav.style.display='none';
+
+  addCart=function(id){
+    var all=[...DB.products,...DB.serv];
+    var pr=all.find(function(x){return x.id==id})||DB.products[id];
+    if(!pr)return;
+    cart.push(pr);updateCart();
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(b&&/Add to Cart|Weka Kikafuni/.test(b.textContent))
+      setTimeout(function(){b.textContent='Added ✓'},50);
+  });
+})();
+</script><style>
+.grid{align-items:stretch!important}
+.prod{display:flex!important;flex-direction:column!important;height:100%!important}
+.prod .btn2{margin-top:auto!important}
+</style></body></html>
